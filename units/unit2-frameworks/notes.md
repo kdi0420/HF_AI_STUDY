@@ -28,7 +28,7 @@
 | **2.2** | **LlamaIndex** (목차: 코스 GitHub `_toctree.yml`로 2026-11-26 확인) | | |
 | 9 | [Introduction to LlamaIndex](https://huggingface.co/learn/agents-course/unit2/llama-index/introduction) | LlamaIndex의 구성 요소(components · tools · agents · workflows), smolagents와 다른 점 | [x] (2026-11-26 읽음) |
 | 10 | ✅LlamaHub(2026-11-26) · [Introduction to LlamaHub](https://huggingface.co/learn/agents-course/unit2/llama-index/llama-hub) · ✅[Components](https://huggingface.co/learn/agents-course/unit2/llama-index/components)(2026-11-26) · ✅[Tools](https://huggingface.co/learn/agents-course/unit2/llama-index/tools)(2026-11-26) · ✅[Quick Quiz 1](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz1)(2026-11-26) | 부품 설치(LlamaHub) → 내 문서로 검색 엔진 만들기 → 도구로 감싸기 | [x] (2026-11-26, 이론만, 노트 끝에 "2.2 중간 정리") |
-| 10-2 | [Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents) · [Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows) · [Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2) · [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [ ] |
+| 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · [Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows) · [Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2) · [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [ ] |
 | **2.3** | **LangGraph** (목차 확인: What is LangGraph? → Building Blocks → First LangGraph → Document Analysis Graph → Quick Quiz 1 → Conclusion) | | |
 | 11 | [Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) | 언제 LangGraph를 쓰나 | [ ] |
 | 12 | Building Blocks · First Graph · Document Analysis Agent (세부 링크는 시작할 때 채움) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] |
@@ -481,6 +481,42 @@
 - smolagents와 같은 것: 모델 연결 · 도구 = 설명서가 중요 · 도구 묶음·MCP · 에이전트도 도구로
 - smolagents와 다른 것: 부품을 따로 설치(LlamaHub) · RAG 부품이 본체에 다 있음 · `QueryEngine`이 답까지 씀 · 큰 결과를 RAG로 줄이는 도구 · (아직 안 본) Workflows
 - 남은 2.2: Agents → **Workflows**(진짜 새로운 부분) → Quiz 2 → Conclusion
+
+### 13. Using Agents in LlamaIndex — 2026-11-29 읽음 (이론만)
+
+> 원문: [Using Agents in LlamaIndex](https://huggingface.co/learn/agents-course/unit2/llama-index/agents). 실습 없음
+
+- 에이전트 3종류(원문) ↔ 지금까지 배운 것
+
+| LlamaIndex | 하는 일 | 이미 본 것 |
+|---|---|---|
+| `FunctionAgent` (Function Calling Agent) | 모델의 **도구 호출 기능(API)** 으로 도구를 부름. 프롬프트로 형식을 가르칠 필요 없음 | smolagents `ToolCallingAgent` (4번) |
+| `ReActAgent` | `Thought: / Action: / Observation:` 을 **글로** 쓰게 하고 그 글을 읽어서 도구 실행. 채팅·글 완성만 되면 **아무 LLM**이나 됨, 말이 길지만 이유가 보임 | Unit 1 Dummy Agent(글을 파싱해서 도구 실행) · ReAct |
+| Advanced Custom Agents (`BaseWorkflowAgent`) | 더 복잡한 방식을 직접 짜는 에이전트 | (원문도 링크만) |
+
+- 만들기: `AgentWorkflow.from_tools_or_functions([도구들], llm=llm)` → 모델이 도구 호출 API를 지원하면 FunctionAgent, 아니면 ReAct 방식을 **자동으로** 고름. 그냥 함수를 넣어도 `FunctionTool`로 감싸 줌
+- **기본은 stateless(기억 없음)**: `run()`마다 새로 시작 → 기억하려면 `ctx = Context(agent)`를 만들어 `run(..., ctx=ctx)`로 계속 넘김 (예: "My name is Bob" → "What was my name?")
+  - smolagents에선 `agent.run(..., reset=False)`로 앞 기억을 이어 씀 → 같은 일, 방법만 다름. LlamaIndex는 기억을 **에이전트 밖의 상자(Context)** 에 둬서, 상자를 바꾸면 대화를 따로 여러 개 돌릴 수 있음
+- `await agent.run(...)`: LlamaIndex 에이전트는 **async**(9번·11번에서 본 비동기). Jupyter에선 그대로, `.py`에선 `asyncio.run(...)`
+- **Agentic RAG**: 12번의 `QueryEngineTool`(이름·설명 필수)을 에이전트에 줌 → 에이전트가 **검색할지, 몇 번 할지, 다른 도구를 쓸지** 스스로 정함 (그냥 RAG는 질문마다 무조건 한 번 검색 → 답). 2.1의 6번과 같은 생각
+  - `return_direct=False`: 도구 결과를 에이전트가 한 번 더 보고 답을 씀. `True`면 도구 결과가 **그대로 최종 답**
+- **Multi-agent**: `AgentWorkflow(agents=[...], root_agent="calculator")` — 각 에이전트에 `name`·`description`, 처음엔 `root_agent`가 받음, **말하는 에이전트는 한 번에 하나**, 필요하면 다른 에이전트에게 **handoff(넘기기)**
+  - smolagents 7번과 다른 점: smolagents = **팀장이 팀원을 도구처럼 부르고 보고서를 받아** 팀장이 마무리 / LlamaIndex handoff = **전화 돌려주기**처럼 대화 주도권이 넘어가서 넘겨받은 에이전트가 직접 답
+  - 원문: LlamaIndex도 "에이전트를 다른 에이전트의 **도구로**" 쓸 수 있음 → 이건 smolagents 방식
+  - 목적은 같음: 에이전트마다 **맡은 범위를 좁혀서** 정확도를 올림
+
+| 하는 일 | smolagents | LlamaIndex |
+|---|---|---|
+| 에이전트 만들기 | `CodeAgent(tools=..., model=...)` | `AgentWorkflow.from_tools_or_functions(...)` / `FunctionAgent` / `ReActAgent` |
+| 실행 | `agent.run("...")` | `await agent.run("...")` (async) |
+| 앞 대화 기억 | `run(..., reset=False)` | `Context(agent)`를 `ctx=`로 넘김 |
+| RAG 도구 | `Tool` 상속으로 검색기를 직접 감쌈 | `QueryEngineTool.from_defaults(...)` |
+| 여러 에이전트 | 팀장 + `managed_agents` (보고서 받기) | `AgentWorkflow(agents=..., root_agent=...)` (handoff) 또는 에이전트를 도구로 |
+| 코드로 행동 | `CodeAgent`가 기본 | 원문 3종류엔 없음 (함수 호출 또는 ReAct 글) |
+
+- 원문 밖·짧게: `QueryEngineTool`의 `name="name"`, `description="a specific description"`은 자리 표시용 → 실제로는 무엇을 찾는 도구인지 구체적으로 써야 함(12번 "설명서") / 계산기 에이전트에 `tools=[add, subtract]`처럼 함수를 바로 넣어도 됨
+- 한 줄: 에이전트 부분은 smolagents와 거의 같고, **새로운 건 기억을 Context 상자로 따로 들고 다니기 · async · handoff 방식 멀티 에이전트**
+- 내 말로:
 
 ## 유닛 2 한 페이지 요약
 

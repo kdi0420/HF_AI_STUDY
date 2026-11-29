@@ -128,3 +128,8 @@
 | `FunctionTool` / `QueryEngineTool` | LlamaIndex 도구 만들기. `FunctionTool` = 파이썬 함수 → 도구(smolagents `@tool`) / `QueryEngineTool` = QueryEngine → 도구(Agentic RAG) | Unit 2 |
 | ToolSpec | LlamaIndex에서 한 서비스용 도구 묶음(예: `GmailToolSpec`, `McpToolSpec`). `to_tool_list()`로 도구 리스트로 풂. smolagents `ToolCollection`과 비슷 | Unit 2 |
 | Utility Tools (`OnDemandToolLoader` / `LoadAndSearchToolSpec`) | 도구 결과가 너무 클 때, 통째로 LLM에 주지 않고 그 자리에서 index로 만들어 필요한 부분만 찾게 하는 LlamaIndex 도구 | Unit 2 |
+| `FunctionAgent` / `ReActAgent` (LlamaIndex) | `FunctionAgent` = 모델의 도구 호출 API로 도구를 부르는 에이전트(smolagents `ToolCallingAgent`와 비슷) / `ReActAgent` = Thought·Action·Observation을 글로 쓰게 해서 읽는 에이전트, 아무 LLM이나 됨 | Unit 2 |
+| `AgentWorkflow` | LlamaIndex에서 에이전트(하나 또는 여러 개)를 실행하는 틀. `from_tools_or_functions`는 모델에 맞춰 FunctionAgent/ReAct를 자동 선택 | Unit 2 |
+| Stateless / `Context` (LlamaIndex) | Stateless = 실행마다 앞 대화를 기억하지 않음(LlamaIndex 에이전트 기본) / `Context` = 기억을 담아 `run(..., ctx=)`로 넘기는 상자 (smolagents의 `reset=False`와 같은 역할) | Unit 2 |
+| Handoff (넘기기) | 멀티 에이전트에서 대화 주도권을 다른 에이전트에게 넘기는 것. 넘겨받은 에이전트가 직접 답함 (smolagents 팀장-팀원은 보고서를 받아 팀장이 답함) | Unit 2 |
+| `return_direct` | LlamaIndex 도구 옵션. `True`면 도구 결과를 LLM이 다시 보지 않고 그대로 최종 답으로 돌려줌 | Unit 2 |
