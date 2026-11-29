@@ -8,3 +8,4 @@
 ## 퀴즈별 결과
 
 - 2026-11-22: **Quiz 2** (2.1 smolagents, Retrieval Agents까지 본 뒤) — **전부 맞음**, 오답 없음
+- 2026-11-29: **2.2 LlamaIndex Quick Quiz 2** (Agents·Workflows 본 뒤) — 완료, 오답 기록 없음

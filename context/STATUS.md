@@ -3,19 +3,20 @@
 > 세션 간 인계 문서. **매 세션 자동으로 로드된다.** AI는 의미 있는 진행이 있을 때마다 이 파일을 덮어써서 최신으로 유지한다.
 > 사용자가 "이어서" / "계속"이라고만 하면 아래 "다음 할 일"의 첫 항목부터 진행한다.
 
-- 마지막 업데이트: 2026-11-29 (**Unit 2 진행중**, 2.2 LlamaIndex(이론만): 9~12 + Quick Quiz 1 + 13 Using Agents + **14 Workflows 읽음**(입문자 상세 설명, 코드 동작은 클라우드 0.14.26으로 확인, 노트 14번·용어 5개) → 다음은 **Quick Quiz 2**)
+- 마지막 업데이트: 2026-11-29 (**Unit 2 진행중**, 2.2 LlamaIndex(이론만): 9~12 + Quick Quiz 1 + 13 Using Agents + 14 Workflows + **Quick Quiz 2 완료** → 2.2는 **Conclusion만** 남음, 그다음 2.3 LangGraph)
 - 작업 브랜치: 세션마다 작업 브랜치에서 하고 마무리 때 `main`에 반영. **데스크탑에서 실행할 파일은 만들자마자 main에 반영**(사용자 승인 하에)해야 `git pull`로 받아짐
 
 ## 지금 초점
 
 - **Unit 2 (프레임워크) 진행중** (2026-11-19 시작): `units/unit2-frameworks/`. 2.1 smolagents 0~8번 끝: 소개 → Why smolagents → CodeAgents(데스크탑 실습 완료) → ToolCallingAgents(실습 건너뜀) → Tools("내 말로" 정리, 실습 `tools_ollama.ipynb` 데스크탑 대기) → Retrieval Agents(실습 `retrieval_agents_ollama.ipynb` 데스크탑 대기) → **Multi-Agent Systems**(입문자 설명 + 노트 7번 + 실습 `multi_agent_systems_ollama.ipynb` main에 있음, 새 패키지 plotly·pandas) → **Vision Agents**(입문자 설명 + 노트 8번 + 실습 `vision_agents_ollama.ipynb` main에 있음, 3단계용 새 패키지 helium·selenium). 노트에 "2.1 중간 정리 — 내 말로"(0~4번) 있음
-- **2.2 LlamaIndex** (2026-11-26 시작, **이론만**·실습 없음): 노트 9 Introduction · 10 LlamaHub · 11 Components · 12 Tools + Quick Quiz 1 + 13 Agents + 14 Workflows 완료, 노트에 "2.2 중간 정리". 남은: Quiz 2 → Conclusion
+- **2.2 LlamaIndex** (2026-11-26 시작, **이론만**·실습 없음): 노트 9 Introduction · 10 LlamaHub · 11 Components · 12 Tools + Quick Quiz 1 + 13 Agents + 14 Workflows + Quick Quiz 2 완료, 노트 "2.2 중간 정리"에 13·14 추가. 남은: Conclusion
 - Unit 1 완료 (2026-11-16, 기초 인증서). Conclusion 원문·한 페이지 요약 다듬기는 아직
 - 환경: 집 데스크탑 Ollama + `qwen3.5:9b`(100% GPU). Unit 2는 **새 venv** `units\unit2-frameworks\code\.venv` (requirements.txt는 smolagents부터, LlamaIndex·LangGraph는 그 섹션에서 추가). 2026-11-22 데스크탑에서 만들고 설치 완료
 
 ## 다음 할 일
 
-- [ ] **2.2 다음**: [Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2) → [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) → 2.2 끝, 노트에 2.2 전체 정리. 그다음 2.3 LangGraph(제대로 하기 추천, Workflow와 비교). 노트 9~14번 "내 말로:" 비어 있음
+- [ ] **2.2 마지막**: [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) 원문 붙여 주면 짧게 → 2.2 끝(진도표 10-2 체크). 노트 9~14번 "내 말로:" 비어 있음
+- [ ] **2.3 LangGraph 시작**: [Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) — AI 추천은 "제대로 하기"(설계가 다름: 흐름을 그래프로 통제). 14번 Workflow와 비교하며(노드 ≈ Step, 엣지 ≈ Event 연결, 상태 ≈ Context). 실습을 할지는 시작할 때 사용자에게 확인
 - [ ] (선택) 2.1에 빠뜨린 원문 페이지: Quick Quiz 1(Why 다음) · Final Quiz · Conclusion (코스 `_toctree.yml`로 확인, 진도표에 없음)
 - [ ] (사용자가 원할 때) Vision 실습 `units/unit2-frameworks/code/vision_agents_ollama.ipynb` 데스크탑 실행: `git pull` → venv 켜고 `pip install -r requirements.txt`(helium·selenium) → Jupyter. **코스만 따라가려면 0→1→2**, 0단계에서 `qwen3.5:9b`가 `vision`인지 확인(아니면 `qwen2.5vl:7b` 약 6GB 받을지 결정). 3단계(브라우저)는 선택·크롬 필요
 - [ ] (사용자가 원할 때) Multi-Agent 실습 `units/unit2-frameworks/code/multi_agent_systems_ollama.ipynb` 데스크탑 실행: `git pull` → venv 켜고 `pip install -r requirements.txt`(plotly·pandas) → Jupyter. **코스만 따라가려면 0→1→2→3→4**(4단계는 웹 검색이라 10~20분, DuckDuckGo에 막히면 5단계 = 인터넷 없는 팀원), 5·6은 원문 밖·선택. 결과 붙여 주면 분석(팀장이 팀원을 몇 번·무슨 말로 불렀나, `Initial plan`, 검사 통과/실패, 6-B 토큰)
@@ -49,6 +50,6 @@
 
 ## 최근 세션 (최신 3개, 전체는 SESSION-LOG.md)
 
+- 2026-11-29: **2.2 LlamaIndex Agents · Workflows · Quiz 2 (이론만)** (wrap-up 완료) — 지금까지 핵심 개념 복습(Unit 1 루프 · 2.1 · RAG · 2.2 흐름) → Using Agents(3종류 · `Context` 기억 · `QueryEngineTool` · handoff vs 팀장-팀원) 노트 13번 → Workflows 입문자 상세 설명(식당 주방 비유, 타입 표시 = 배선, `|` 루프, `ctx.store` 칠판, `AgentWorkflow` 상태) + 클라우드에서 `llama-index-core` 0.14.26으로 동작 확인 → 노트 14번 · 용어 10개 → 사용자 Quick Quiz 2 완료
 - 2026-11-26: **2.2 LlamaIndex 시작(이론만)** (wrap-up 완료) — Introduction 입문자 설명(4부분 · Workflow가 smolagents에 없는 것) → 노트 9번·용어 6개, 2.2·2.3 목차를 코스 GitHub로 확인해 진도표 채움 → RAG 복습 → 두 브랜치(오늘 것 + 곁가지 sweet-cannon) main 반영 → 사용자 결정: **2.2는 이론만 간단히**(노트북·Ollama 없음, USER.md 기록) → LlamaHub 설명·노트 10번 → Components(QueryEngine·RAG 5단계·평가) 노트 11번 + 흐름 다시 요약 → Tools(4종류 ↔ smolagents) 노트 12번 → Quick Quiz 1 완료 → 2.2 중간 정리
 - 2026-11-22 (5): **Multi-Agent 후반 + Vision Agents → 2.1 끝** (wrap-up 완료) — 원문 입문자 설명(그림 주는 법 2가지: 처음에 `images=` / 매 Step 스크린샷 콜백) + 클라우드에서 가짜 Ollama 서버·가짜 브라우저로 확인(Ollama 모델은 `flatten_messages_as_text=False` 없으면 그림 에러 · 원문 `save_screenshot`은 1.26에서 `agent.logs` 에러 · 본문에 빠진 준비 단계) → 노트 8번·용어 5개 + 실습 `vision_agents_ollama.ipynb` main 반영. 같은 세션에서 옛 브랜치 2개 삭제 요청 → 세션 권한으로 거절돼 훅에서 알림만 빼기로, 팀원 병렬 실행 질문 답함. 스크린샷 콜백 질문 → 사용자가 "그림도 입력으로 받는 에이전트"로 내 말로 정리 → 노트에 2.1 전체 정리 표 → 2.2·2.3 공부 가치 판단(2.2 빠르게·2.3 제대로 추천, 결정 대기)
-- 2026-11-22 (4): **Multi-Agent Systems** — 원문 입문자 설명(팀장·팀원, 기억 나뉨) + 클라우드에서 1.26 소스·가짜 모델로 원문 함정 확인(`"plotly"`만으론 `plotly.express` import 막힘 · 검사 함수에 `agent` 칸 없으면 무조건 실패 · `VisitWebpageTool` 40000자 > `num_ctx`) → 노트 7번·용어 5개 + 실습 노트북 `multi_agent_systems_ollama.ipynb`(원문 경로 0~4 + 원문 밖·선택 5~6) main 반영. 합치는 중 새 USER.md 선호(원문 기본)를 보고 노트북을 원문 순서로 다시 짬 → 팀장이 일 시키는 흐름 재설명, 사용자가 "툴 자리에 에이전트를 넣은 것 = 역할 분배"로 내 말로 정리

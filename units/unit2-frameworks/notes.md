@@ -28,7 +28,7 @@
 | **2.2** | **LlamaIndex** (목차: 코스 GitHub `_toctree.yml`로 2026-11-26 확인) | | |
 | 9 | [Introduction to LlamaIndex](https://huggingface.co/learn/agents-course/unit2/llama-index/introduction) | LlamaIndex의 구성 요소(components · tools · agents · workflows), smolagents와 다른 점 | [x] (2026-11-26 읽음) |
 | 10 | ✅LlamaHub(2026-11-26) · [Introduction to LlamaHub](https://huggingface.co/learn/agents-course/unit2/llama-index/llama-hub) · ✅[Components](https://huggingface.co/learn/agents-course/unit2/llama-index/components)(2026-11-26) · ✅[Tools](https://huggingface.co/learn/agents-course/unit2/llama-index/tools)(2026-11-26) · ✅[Quick Quiz 1](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz1)(2026-11-26) | 부품 설치(LlamaHub) → 내 문서로 검색 엔진 만들기 → 도구로 감싸기 | [x] (2026-11-26, 이론만, 노트 끝에 "2.2 중간 정리") |
-| 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · [Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2) · [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [ ] |
+| 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · ✅[Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2)(2026-11-29) · [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [ ] (Agents·Workflows·Quiz 2 2026-11-29, Conclusion만 남음) |
 | **2.3** | **LangGraph** (목차 확인: What is LangGraph? → Building Blocks → First LangGraph → Document Analysis Graph → Quick Quiz 1 → Conclusion) | | |
 | 11 | [Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) | 언제 LangGraph를 쓰나 | [ ] |
 | 12 | Building Blocks · First Graph · Document Analysis Agent (세부 링크는 시작할 때 채움) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] |
@@ -480,7 +480,14 @@
 - 꿰는 한 줄: 2.2 지금까지는 **RAG를 부품으로 만들고(11) → 그걸 도구로 감싸는(12)** 이야기. smolagents에선 손으로 하던 일이 LlamaIndex에선 준비된 부품
 - smolagents와 같은 것: 모델 연결 · 도구 = 설명서가 중요 · 도구 묶음·MCP · 에이전트도 도구로
 - smolagents와 다른 것: 부품을 따로 설치(LlamaHub) · RAG 부품이 본체에 다 있음 · `QueryEngine`이 답까지 씀 · 큰 결과를 RAG로 줄이는 도구 · (아직 안 본) Workflows
-- 남은 2.2: Agents → **Workflows**(진짜 새로운 부분) → Quiz 2 → Conclusion
+- 남은 2.2: ~~Agents → Workflows → Quiz 2~~(2026-11-29 완료) → **Conclusion**
+
+| # | 섹션 (2026-11-29 추가) | 한 줄 |
+|---|---|---|
+| 13 | Agents | 3종류(`FunctionAgent` = 도구 호출 API / `ReActAgent` = 글로 쓰는 ReAct / Custom). 기본은 기억 없음 → `Context` 상자로 기억. RAG 에이전트 = `QueryEngineTool`. 멀티 에이전트는 **handoff(전화 돌려주기)** |
+| 14 | Workflows | **쪽지(Event)를 주고받는 담당자(Step)들의 순서도**. 타입 표시가 배선, `\|`로 갈림길·반복, `Context`가 공유 칠판. `AgentWorkflow` = 다음 담당을 LLM이 handoff로 정하는 자동 Workflow |
+
+- 2.2 전체를 꿰는 한 줄: RAG 부품(11) → 도구(12) → 에이전트(13) → **순서도로 묶기(14)**. 14번 Workflow가 2.3 LangGraph(노드 ≈ Step, 엣지 ≈ Event 연결, 상태 ≈ Context)로 이어짐
 
 ### 13. Using Agents in LlamaIndex — 2026-11-29 읽음 (이론만)
 

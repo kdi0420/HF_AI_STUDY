@@ -9,6 +9,11 @@
 - 남은 일 / 메모:
 -->
 
+## 2026-11-29 — Unit 2: 2.2 LlamaIndex Agents · Workflows · Quick Quiz 2 (이론만)
+- 브랜치: `claude/wizardly-fermat-mc6iyz` → main 반영
+- 한 일: 사용자 요청으로 지금까지 핵심 개념 복습(에이전트 = LLM + 도구 + 루프, Unit 1 표, 2.1 표, RAG·Agentic RAG, 2.2 흐름) → Using Agents 설명(`FunctionAgent` ↔ ToolCallingAgent, `ReActAgent` ↔ Dummy Agent, 기본 stateless → `Context`, `QueryEngineTool`·`return_direct`, handoff = 전화 돌려주기 vs smolagents 팀장-팀원) 노트 13번 → Workflows 입문자 상세 설명(식당 주방 비유, 타입 표시가 배선, `|` 갈림길·루프, `draw_all_possible_flows`, `ctx.store` 공유 칠판, `AgentWorkflow`의 `initial_state`·`state_prompt`, 원문 밖 RAG·교차 검증 예시) — 클라우드에서 `llama-index-core` 0.14.26 설치해 확인(기본 timeout 45초, StopEvent 없으면 실행 전 에러, Event 칸 타입 에러, 도구 설명서에서 `ctx` 빠짐, `run(query=)` → `ev.query`) 노트 14번 → 사용자 Quick Quiz 2 완료 → 2.2 중간 정리에 13·14 추가. 용어 10개
+- 남은 일 / 메모: 2.2는 Conclusion만 남음 → 그다음 2.3 LangGraph(제대로 하기 추천, 실습 여부는 시작할 때 확인). 노트 9~14번 "내 말로:" 비어 있음
+
 ## 2026-11-26 — Unit 2: 2.2 LlamaIndex 시작 (Introduction · LlamaHub · Components · Tools · Quiz 1, 이론만)
 - 브랜치: `claude/vibrant-ritchie-813l4f` → main 반영 (중간에 곁가지 세션 `claude/sweet-cannon-drgg3c`의 questions·glossary도 합침, `questions.md` 충돌은 양쪽 항목 모두 살림)
 - 한 일: 2.2·2.3 세부 목차를 코스 GitHub `_toctree.yml`로 확인해 진도표 채움(2.1에 Quick Quiz 1·Final Quiz·Conclusion이 빠져 있던 것도 발견) → Introduction 입문자 설명(4부분, Workflow는 smolagents에 없음) → RAG 복습 → 사용자 결정 "노트북이라 Ollama 없음, 원리가 같으니 **2.2는 이론만 간단히**"(USER.md 기록) → LlamaHub(이름 규칙) → Components(RAG 5단계·`QueryEngine`·응답 방식·LLM 채점, 흐름 다시 요약) → Tools(4종류 ↔ smolagents, Utility Tools가 새것) → 사용자 Quick Quiz 1 완료 → 2.2 중간 정리. 노트 9~12번 + 중간 정리, 용어 16개
