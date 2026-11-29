@@ -133,3 +133,8 @@
 | Stateless / `Context` (LlamaIndex) | Stateless = 실행마다 앞 대화를 기억하지 않음(LlamaIndex 에이전트 기본) / `Context` = 기억을 담아 `run(..., ctx=)`로 넘기는 상자 (smolagents의 `reset=False`와 같은 역할) | Unit 2 |
 | Handoff (넘기기) | 멀티 에이전트에서 대화 주도권을 다른 에이전트에게 넘기는 것. 넘겨받은 에이전트가 직접 답함 (smolagents 팀장-팀원은 보고서를 받아 팀장이 답함) | Unit 2 |
 | `return_direct` | LlamaIndex 도구 옵션. `True`면 도구 결과를 LLM이 다시 보지 않고 그대로 최종 답으로 돌려줌 | Unit 2 |
+| Step / `@step` (LlamaIndex Workflow) | Workflow의 한 단계(담당자). 입력 타입 표시에 적힌 Event가 오면 실행되고, 다음 Event를 돌려줌 | Unit 2 |
+| Event / `StartEvent` / `StopEvent` | Step 사이를 오가는 데이터 쪽지. `Event`를 상속해 칸을 정의. `StartEvent` = 시작(`run()`에 넣은 값이 담김), `StopEvent(result=)` = 끝, `result`가 최종 결과 | Unit 2 |
+| Type hint (타입 표시) | `ev: StartEvent`, `-> StopEvent`처럼 값의 종류를 적어 두는 파이썬 문법. 보통은 메모지만 LlamaIndex Workflow는 이걸 읽어 Step을 연결함. `A | B` = A 또는 B | Unit 2 |
+| State (상태) / `ctx.store` | 여러 단계가 같이 보고 고치는 공유 정보(공유 칠판). LlamaIndex는 `await ctx.store.set/get("키")` | Unit 2 |
+| `draw_all_possible_flows` | LlamaIndex Workflow의 가능한 모든 흐름을 HTML 그림으로 저장 (`llama-index-utils-workflow`) | Unit 2 |

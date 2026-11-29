@@ -28,7 +28,7 @@
 | **2.2** | **LlamaIndex** (목차: 코스 GitHub `_toctree.yml`로 2026-11-26 확인) | | |
 | 9 | [Introduction to LlamaIndex](https://huggingface.co/learn/agents-course/unit2/llama-index/introduction) | LlamaIndex의 구성 요소(components · tools · agents · workflows), smolagents와 다른 점 | [x] (2026-11-26 읽음) |
 | 10 | ✅LlamaHub(2026-11-26) · [Introduction to LlamaHub](https://huggingface.co/learn/agents-course/unit2/llama-index/llama-hub) · ✅[Components](https://huggingface.co/learn/agents-course/unit2/llama-index/components)(2026-11-26) · ✅[Tools](https://huggingface.co/learn/agents-course/unit2/llama-index/tools)(2026-11-26) · ✅[Quick Quiz 1](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz1)(2026-11-26) | 부품 설치(LlamaHub) → 내 문서로 검색 엔진 만들기 → 도구로 감싸기 | [x] (2026-11-26, 이론만, 노트 끝에 "2.2 중간 정리") |
-| 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · [Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows) · [Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2) · [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [ ] |
+| 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · [Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2) · [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [ ] |
 | **2.3** | **LangGraph** (목차 확인: What is LangGraph? → Building Blocks → First LangGraph → Document Analysis Graph → Quick Quiz 1 → Conclusion) | | |
 | 11 | [Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) | 언제 LangGraph를 쓰나 | [ ] |
 | 12 | Building Blocks · First Graph · Document Analysis Agent (세부 링크는 시작할 때 채움) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] |
@@ -516,6 +516,46 @@
 
 - 원문 밖·짧게: `QueryEngineTool`의 `name="name"`, `description="a specific description"`은 자리 표시용 → 실제로는 무엇을 찾는 도구인지 구체적으로 써야 함(12번 "설명서") / 계산기 에이전트에 `tools=[add, subtract]`처럼 함수를 바로 넣어도 됨
 - 한 줄: 에이전트 부분은 smolagents와 거의 같고, **새로운 건 기억을 Context 상자로 따로 들고 다니기 · async · handoff 방식 멀티 에이전트**
+- 내 말로:
+
+### 14. Creating Agentic Workflows in LlamaIndex — 2026-11-29 읽음 (이론만)
+
+> 원문: [Creating agentic workflows in LlamaIndex](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows). 실습 없음. 코드 동작은 클라우드에서 `llama-index-core` 0.14.26으로 확인(2026-11-29)
+
+- Workflow = 코드를 **Step(단계)** 으로 나누고, Step끼리 **Event(쪽지)** 를 주고받으며 이어지는 구조
+  - 비유: 식당 주방. 주문서(`StartEvent`)가 들어오면 손질 담당이 받고 → "손질 끝" 쪽지 → 조리 담당이 받고 → 완성 접시(`StopEvent`)가 나감. 담당자는 **자기 종류의 쪽지만** 받음
+- 원문 장점 5개: 단계별로 정리된 코드 · 이벤트 기반 흐름 · 단계 사이 **타입 안전**(쪽지 양식이 정해짐) · 상태 관리 기본 제공 · 단순~복잡한 에이전트 상호작용 지원
+- 핵심 위치: **에이전트의 자율성과 흐름 통제 사이 균형** — 큰 순서는 사람이 정하고, 필요한 Step 안에서만 LLM·에이전트를 씀
+
+| | 순서를 누가 정하나 | 예 |
+|---|---|---|
+| 에이전트 (smolagents · 13번) | LLM이 매번 | "알아서 찾아보고 계산해" |
+| Workflow | **사람이 미리** (Step 안에서 LLM을 써도 됨) | "검색 → 답 쓰기 → 검사, 실패하면 다시 검색" |
+
+- 기본 문법
+  - `class 이름(Workflow)` + 메서드에 `@step`
+  - **타입 표시가 배선**: `ev: A` = "A 쪽지를 받으면 실행", `-> B` = "B 쪽지를 내놓음". 보통 파이썬에선 타입 표시는 메모일 뿐인데, LlamaIndex는 이걸 **읽어서 Step을 연결**함
+  - `StartEvent` = 시작 쪽지. `w.run(query="...")`처럼 넣은 값이 `ev.query`로 들어감 (원문 밖·확인함) / `StopEvent(result=...)` = 끝 쪽지, `result`가 `run()`의 결과
+  - 내 쪽지 만들기: `class ProcessingEvent(Event): intermediate_result: str` → 칸 이름·종류가 정해진 양식. 숫자를 넣으면 에러(확인함)
+  - `Workflow(timeout=10, verbose=False)`: `timeout` = 몇 초 넘으면 중단(기본 45초, 확인함), `verbose=True` = 어느 Step이 어떤 쪽지로 시작·끝났는지 출력
+  - 잘못 연결하면 **실행 전에** 에러 (예: `StopEvent`를 내는 Step이 없으면 `WorkflowConfigurationError`, 확인함)
+- 반복·갈림길: `|` = "또는"
+  - 갈림길: `-> ProcessingEvent | LoopEvent` → 상황에 따라 다른 쪽지를 내면 다른 Step이 받음
+  - 반복: `ev: StartEvent | LoopEvent` + `-> ... | LoopEvent` → 자기가 낸 쪽지를 자기가 다시 받음 = 루프 (원문 예: 50% 확률로 "Bad thing happened" → 다시 step_one)
+  - 원문은 join(합류: 여러 쪽지를 다 모은 뒤 실행)도 된다고만 말함, 예시 없음
+- 그리기: `draw_all_possible_flows(w, "flow.html")` (`llama-index-utils-workflow`) → 가능한 모든 흐름을 HTML 그림으로
+- 상태(State): Step에 `ctx: Context` 칸 추가 → `await ctx.store.set("키", 값)` / `await ctx.store.get("키")` → **모든 Step이 같이 보는 공유 칠판**. 쪽지는 바로 다음 Step에만 가지만 칠판은 어디서든 봄
+  - 13번에서 대화 기억을 담던 그 `Context`와 같은 것 (에이전트도 사실 Workflow 위에서 돎)
+- `AgentWorkflow` = Workflow를 직접 짜는 대신 **에이전트 여러 개를 handoff로 엮은 Workflow를 자동으로** 만들어 줌 (13번에서 본 것)
+  - 질문은 먼저 `root_agent`에게 → 각 에이전트는 ① 자기 도구로 처리 ② 더 맞는 에이전트에게 넘기기 ③ 사용자에게 답
+  - 원문 예: 곱셈 담당이 root인데 "5 더하기 3?" → 덧셈 담당에게 넘김
+  - import는 `llama_index.core.agent.workflow`에서
+- 에이전트 도구가 상태를 바꾸기: `initial_state={"num_fn_calls": 0}` → `ctx.store`의 `"state"` 키에 저장. 도구 함수 첫 칸에 `ctx: Context`를 두면 거기서 읽고 고침
+  - `ctx` 칸은 LLM이 보는 도구 설명서에서 **빠짐**(LLM은 `a`, `b`만 봄, 확인함) → 프레임워크가 알아서 넣어 줌
+  - `state_prompt="Current state: {state}. User message: {msg}"` → 사용자 메시지마다 현재 상태를 앞에 붙여 LLM에게 보여 줌
+  - 실행 뒤 `await ctx.store.get("state")`로 꺼내 봄 (원문 예에선 덧셈 한 번 → 1이 나올 것)
+- 원문 밖·짧게: RAG를 Workflow로 짜면 `StartEvent(질문)` → 검색 Step → `RetrievedEvent(조각)` → 답 쓰기 Step → `StopEvent(답)`, "쓸 만한 조각이 없으면 검색어 바꿔 다시"를 루프로 / GPT·Gemini 교차 검증도 "둘에게 묻기 → 비교 → 다르면 다시"라 Workflow 모양 (2.3 LangGraph와 같은 생각)
+- 한 줄: Workflow = **쪽지(Event)를 주고받는 담당자(Step)들의 순서도**. 타입 표시가 배선이고, `|`로 갈림길·반복, `Context`가 공유 칠판
 - 내 말로:
 
 ## 유닛 2 한 페이지 요약
