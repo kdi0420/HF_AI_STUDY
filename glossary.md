@@ -152,3 +152,7 @@
 | Structured output (구조화 출력) | LLM이 글 대신 정해진 양식(JSON)으로만 답하게 하는 것. LangChain `model.with_structured_output(양식)` → 답을 칸별로 바로 받음. 글자 찾기 파싱보다 튼튼함 | Unit 2 |
 | Observability (관찰 가능성) / Langfuse | 에이전트가 실제로 뭘 했는지(노드 순서·프롬프트·시간·토큰) 기록해 들여다볼 수 있게 하는 것. Langfuse = 그 기록을 웹으로 보여 주는 서비스(계정·키 필요) | Unit 2 |
 | `HumanMessage` / `AIMessage` (LangChain) | LangChain식 메시지 상자. `HumanMessage` = role user, `AIMessage` = role assistant(LLM 답, 글은 `.content`) | Unit 2 |
+| Reducer / `add_messages` (LangGraph) | State 칸에 붙이는 "합치는 규칙". `Annotated[list[AnyMessage], add_messages]` = 노드가 돌려준 메시지를 덮어쓰지 않고 뒤에 붙임. 규칙이 없으면 덮어씀 | Unit 2 |
+| `ToolNode` / `tools_condition` | LangGraph가 미리 만든 부품. `ToolNode` = 마지막 AI 메시지의 도구 호출을 실행해 `ToolMessage`로 붙이는 노드 / `tools_condition` = 도구 호출이 있으면 `"tools"`, 없으면 END로 보내는 갈림 함수 | Unit 2 |
+| `bind_tools` | LangChain 모델에 도구 설명서(함수 이름·docstring·인자)를 붙여, LLM이 도구 호출을 낼 수 있게 함 | Unit 2 |
+| base64 | 그림 같은 바이너리 파일을 글자(영문·숫자)로 바꾸는 방법. 그림을 메시지 글에 넣어 VLM에 보낼 때 씀 (`data:image/png;base64,...`) | Unit 2 |

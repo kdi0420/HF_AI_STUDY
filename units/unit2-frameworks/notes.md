@@ -31,7 +31,7 @@
 | 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · ✅[Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2)(2026-11-29) · ✅[Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion)(2026-12-01) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [x] (Agents·Workflows·Quiz 2 2026-11-29, Conclusion 2026-12-01) → **2.2 끝** |
 | **2.3** | **LangGraph** (목차: Introduction 페이지 "Module Overview"로 2026-12-01 확인) | | |
 | 11 | ✅[Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) · ✅[What is LangGraph?](https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph) | 언제 LangGraph를 쓰나 (통제 vs 자유), 노드·엣지·상태 | [x] (2026-12-01 읽음) |
-| 12 | ✅[Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks)(2026-12-01) · ✅[메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph)(2026-12-01 읽음, 실습 노트북 데스크탑 대기) · [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] (Building Blocks · 메일 분류 Alfred 2026-12-01) |
+| 12 | ✅[Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks)(2026-12-01) · ✅[메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph)(2026-12-01 읽음, 실습 노트북 데스크탑 대기) · ✅[문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent)(2026-12-01 읽음) | 노드·엣지·상태(state)로 흐름을 그리기 | [x] (2026-12-01 읽음, 메일 분류 실습 노트북은 데스크탑 대기) |
 | 13 | 퀴즈 · Conclusion | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [ ] |
 
 ## 섹션별 노트
@@ -671,6 +671,58 @@
 - 한 줄: **흐름은 사람이 그래프로, 판단(판정·초안)은 LLM이.** 노드 하나만 갈아 끼우기 쉬운 게 그래프의 장점
 - 내 말로 (2026-12-01): 메일이 들어오면 Alfred가 읽고, 스팸이면 버리고 아니면 답장 초안까지 써 주는 Workflow를 LangGraph로 만든 것. 먼저 가방(State)에 뭘 들고 다닐지 6칸(메일, 카테고리, 스팸 여부, 스팸 이유, 답장 초안, LLM과 주고받은 messages)을 정하고, 노드를 붙이고 그 중간에 LLM을 끼워 넣고, 스팸/아님으로 보낼 라우팅 로직을 정한 뒤 StateGraph로 엣지를 그렸다. Langfuse는 무슨 느낌인지 알 것 같아서 안 함. 한마디로 **코드를 짜고, 그 코드 사이사이에 LLM을 넣어 쓴 것** — 흐름은 코드, if-else로 하기 힘든 부분(분류·답장)은 LLM
   - AI 보충: ① `read_email`은 LLM 없이 `print`만, 메일을 실제로 "읽고 판단"하는 건 `classify_email`의 LLM ② `route_email`은 스스로 판단하지 않고 LLM이 채운 `is_spam` 칸만 봄 ③ LLM은 "거의 안 쓴" 게 아니라 **코드로 하기 어려운 두 일(자유로운 글을 보고 스팸 판단, 답장 쓰기)** 을 맡음. 오히려 원문의 약한 곳은 LLM 답에서 결과를 뽑는 **글자 찾기(if 코드)** 쪽 (노트북 7단계) ④ `messages`는 나중에 확인하려는 대화 기록, Langfuse는 그 기록(노드 순서·프롬프트·답·시간)을 웹으로 보는 것
+
+### 18. Document Analysis Graph — 문서 분석 Alfred — 2026-12-01 읽음
+
+> 원문: [Document Analysis Graph](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent). 원문 그림 2장은 못 봄(클라우드에서 이미지 주소 막힘). 그래프 동작은 클라우드에서 `langgraph` 1.2.24 + 가짜 LLM으로 확인(2026-12-01)
+
+- 이야기: Wayne이 두고 간 **훈련·식단 메모 사진** → Alfred가 읽고 내일 메뉴·장보기 목록 만들기
+- 할 수 있는 일 5개: 이미지 문서 처리 · **VLM으로 글자 뽑기** · 필요하면 계산(평범한 도구 예시) · 내용 분석·요약 · 문서 관련 지시 수행
+- **17번과 가장 큰 차이: 이번엔 진짜 에이전트** — 도구가 있고, **도구를 쓸지·언제 끝낼지 LLM이 정함**(17번은 길을 코드가 정하고 도구 없음)
+
+**State `AgentState` — 새 개념: 칸에 "합치는 규칙" 붙이기**
+- `input_file: Optional[str]` = 이미지 파일 경로 / `messages: Annotated[list[AnyMessage], add_messages]`
+- `Annotated[종류, 규칙]` = 칸 종류에 **덧붙이는 규칙**을 다는 문법. `add_messages` = 노드가 돌려준 메시지를 **덮어쓰지 말고 뒤에 붙여라**
+  - 확인함: 규칙 없으면 `["첫 번째"]` + 노드가 `["두 번째"]` 돌려줌 → `["두 번째"]`(덮어씀) / `add_messages` 있으면 → `["첫 번째", "두 번째"]`(붙임)
+  - 17번은 `state.get("messages", []) + [...]`로 **손으로** 붙였음 → 이번엔 규칙이 알아서
+  - `AnyMessage` = LangChain 메시지 아무 종류(Human · AI · System · Tool)
+- 원문 정리 4번 "이전 대화를 계속 앎"이 이 `add_messages` 덕분
+
+**도구 2개**
+- `extract_text(img_path)`: 이미지 파일 → **base64**(그림 파일을 글자로 바꾼 것) → `HumanMessage`에 글("글자만 뽑아, 설명 없이") + 그림(`image_url`, `data:image/png;base64,...`)을 같이 넣어 **VLM(`gpt-4o`)에게** → 뽑힌 글 돌려줌. 에러가 나면 `try/except`로 잡아 `""` 돌려줌(원문: "집사는 에러를 우아하게")
+  - = **도구 안에서 또 다른 LLM(VLM)을 부르는 도구**. 2.1 8번 Vision에서 그림을 넣던 방식과 같은 생각
+- `divide(a, b)`: 나누기 (평범한 도구 예시)
+- `llm.bind_tools(tools, parallel_tool_calls=False)` = LLM에게 **도구 설명서를 붙여 줌**(함수 이름·docstring·인자 타입으로 자동 생성) + 한 번에 도구 하나만 부르게
+  - 확인함: `ChatOllama.bind_tools`에는 `parallel_tool_calls` 칸이 따로 없음(Ollama로 바꾸면 빼야 할 수 있음, 미검증)
+
+**노드 2개**
+- `assistant`: system 메시지("너는 Wayne과 Batman을 모시는 집사 Alfred, 이 도구들로 문서 분석·계산 가능, 지금 열린 이미지는 {input_file}") + 지금까지 messages → `llm_with_tools.invoke` → 답을 messages에 **붙임**
+  - 도구 설명을 system 메시지에 **글로 한 번 더** 적어 줌(`bind_tools`가 이미 주지만 원문은 중복으로 넣음) · **파일 경로를 system 메시지로 알려 줘야** LLM이 `extract_text(img_path=...)`에 넣을 수 있음
+- `tools` = `ToolNode(tools)`: LangGraph가 **미리 만들어 둔 노드**. 마지막 AI 메시지의 도구 호출을 실제로 실행 → 결과를 `ToolMessage`로 붙임
+
+**엣지 = ReAct 루프를 그래프로 그림**
+- `START → assistant` → `tools_condition`(미리 만든 갈림 함수) → 마지막 AI 메시지에 **도구 호출이 있으면 `tools`**, 없으면 `END` → `tools → assistant`(다시 돌아감 = **루프**)
+- 확인함: `tools_condition`은 `"tools"` 또는 `"__end__"`를 돌려줌 / `get_graph(xray=True)` 그림에 `tools` 칸 안 도구 이름도 보임
+- ReAct = Reason(생각) → Act(도구) → Observe(결과 보기) → 반복. Unit 1의 Thought-Action-Observation, 2.1 `ToolCallingAgent`가 안에서 하던 걸 **눈에 보이는 그래프 2칸 + 화살표 3개로** 그린 것
+
+**실행 예**
+- 계산: `Divide 6790 by 5` → AI가 `divide(a=6790, b=5)` 호출 → Tool `1358.0` → AI "결과는 1358.0" (확인함: 가짜 LLM으로 똑같은 4개 메시지, `pretty_print()` 모양 동일. LLM은 2번 불림)
+- 문서: "메모대로라면 저녁 메뉴 장보기 목록은?" + `input_file="Batman_training_and_meals.png"` → `extract_text` 호출 → 뽑힌 글 → 장보기 목록(풀 먹인 소 등심, 유기농 시금치, 피키요 고추, 감자, 피시 오일)
+
+**원문 핵심 정리 4개**: 문서 일에 맞는 **분명한 도구** · 도구 호출 사이 맥락을 잡는 **튼튼한 State** · **도구 실패 대비(에러 처리)** · 이전 대화 기억(`add_messages`)
+
+- 원문 밖·확인함(짧게): `ToolNode` 기본값은 **인자를 잘못 준 에러**(`a="abc"`)만 메시지로 바꿔 LLM에게 돌려주고, **도구 안에서 난 에러**(`divide(1, 0)`)는 그래프를 멈춤 → 그래서 `extract_text`처럼 도구 안에서 `try/except`가 필요
+- 17번 vs 18번
+
+| | 17 메일 분류 | 18 문서 분석 |
+|---|---|---|
+| 에이전트? | ❌ (도구 없음) | ✅ (도구 + LLM이 루프 결정) |
+| 길을 정하는 것 | 내가 만든 `route_email` | 미리 만든 `tools_condition` (LLM이 도구를 불렀나) |
+| 노드 | 5개, 일렬 + 갈림 | 2개, **루프** |
+| messages 붙이기 | 손으로 `+` | `add_messages` 규칙 |
+
+- 한 줄: **ReAct 에이전트 = `assistant` ↔ `tools` 두 칸 루프**. LangGraph에선 smolagents가 숨겨 두던 루프를 내가 직접 그린다
+- 내 말로:
 
 ## 유닛 2 한 페이지 요약
 
