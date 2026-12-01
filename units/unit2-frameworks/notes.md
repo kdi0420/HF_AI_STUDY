@@ -28,10 +28,10 @@
 | **2.2** | **LlamaIndex** (목차: 코스 GitHub `_toctree.yml`로 2026-11-26 확인) | | |
 | 9 | [Introduction to LlamaIndex](https://huggingface.co/learn/agents-course/unit2/llama-index/introduction) | LlamaIndex의 구성 요소(components · tools · agents · workflows), smolagents와 다른 점 | [x] (2026-11-26 읽음) |
 | 10 | ✅LlamaHub(2026-11-26) · [Introduction to LlamaHub](https://huggingface.co/learn/agents-course/unit2/llama-index/llama-hub) · ✅[Components](https://huggingface.co/learn/agents-course/unit2/llama-index/components)(2026-11-26) · ✅[Tools](https://huggingface.co/learn/agents-course/unit2/llama-index/tools)(2026-11-26) · ✅[Quick Quiz 1](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz1)(2026-11-26) | 부품 설치(LlamaHub) → 내 문서로 검색 엔진 만들기 → 도구로 감싸기 | [x] (2026-11-26, 이론만, 노트 끝에 "2.2 중간 정리") |
-| 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · ✅[Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2)(2026-11-29) · [Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [ ] (Agents·Workflows·Quiz 2 2026-11-29, Conclusion만 남음) |
-| **2.3** | **LangGraph** (목차 확인: What is LangGraph? → Building Blocks → First LangGraph → Document Analysis Graph → Quick Quiz 1 → Conclusion) | | |
-| 11 | [Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) | 언제 LangGraph를 쓰나 | [ ] |
-| 12 | Building Blocks · First Graph · Document Analysis Agent (세부 링크는 시작할 때 채움) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] |
+| 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · ✅[Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2)(2026-11-29) · ✅[Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion)(2026-12-01) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [x] (Agents·Workflows·Quiz 2 2026-11-29, Conclusion 2026-12-01) → **2.2 끝** |
+| **2.3** | **LangGraph** (목차: Introduction 페이지 "Module Overview"로 2026-12-01 확인) | | |
+| 11 | ✅[Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) · ✅[What is LangGraph?](https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph) | 언제 LangGraph를 쓰나 (통제 vs 자유), 노드·엣지·상태 | [x] (2026-12-01 읽음) |
+| 12 | [Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks) · [메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph) · [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] |
 | 13 | 퀴즈 · Conclusion | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [ ] |
 
 ## 섹션별 노트
@@ -563,6 +563,55 @@
   - 실행 뒤 `await ctx.store.get("state")`로 꺼내 봄 (원문 예에선 덧셈 한 번 → 1이 나올 것)
 - 원문 밖·짧게: RAG를 Workflow로 짜면 `StartEvent(질문)` → 검색 Step → `RetrievedEvent(조각)` → 답 쓰기 Step → `StopEvent(답)`, "쓸 만한 조각이 없으면 검색어 바꿔 다시"를 루프로 / GPT·Gemini 교차 검증도 "둘에게 묻기 → 비교 → 다르면 다시"라 Workflow 모양 (2.3 LangGraph와 같은 생각)
 - 한 줄: Workflow = **쪽지(Event)를 주고받는 담당자(Step)들의 순서도**. 타입 표시가 배선이고, `|`로 갈림길·반복, `Context`가 공유 칠판
+- 내 말로:
+- **2.2 Conclusion** (2026-12-01): 축하 + "LlamaIndex 기초와 나만의 에이전트 Workflow를 만들 수 있고, 관심 있는 일에 맞는 검색 엔진을 만들 수 있다" → 다음은 LangGraph. 새 내용 없음 → **2.2 끝**
+
+### 15. Introduction to LangGraph · What is LangGraph? — 2026-12-01 읽음
+
+> 원문: [Introduction](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) · [What is LangGraph, and when to use it?](https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph). 두 페이지 모두 코드 없음
+
+- LangGraph = LangChain 회사가 만든, **LLM이 들어간 앱의 흐름(control flow)을 관리**하는 프레임워크. 원문: "에이전트의 흐름을 내가 통제하게 해 주는, 실제 서비스(production)용 프레임워크"
+- 2.3 목차: What is LangGraph → Building Blocks → 메일 분류 Alfred → 문서 분석 Alfred → Quiz
+- ⚠️ 원문 경고: 이 섹션 예제는 **강한 LLM/VLM이 필요**, 저자들은 GPT-4o API로 돌림(LangGraph와 호환이 제일 좋아서) → 로컬 `qwen3.5:9b`로 하면 그대로 안 될 수 있음
+- 더 깊게는 무료 [LangChain Academy "Introduction to LangGraph"](https://academy.langchain.com/courses/intro-to-langgraph) (원문이 추천, 선택)
+
+**LangGraph vs LangChain**
+- LangChain = 모델·검색·도구 호출을 **같은 방식으로 부르게 해 주는 부품 모음**(표준 인터페이스)
+- LangGraph = 그 부품들을 **어떤 순서로 돌릴지** 짜는 틀. LangChain 부품을 써도 되고 안 써도 됨. 따로 설치하는 별개 패키지지만, 인터넷 자료는 대부분 둘을 같이 씀
+
+**언제 쓰나: 통제(Control) vs 자유(Freedom)**
+
+| | 자유 쪽 | 통제 쪽 |
+|---|---|---|
+| 대표 | smolagents `CodeAgent` (한 번에 도구 여러 개, 도구를 직접 만들기도) | **LangGraph** |
+| 장점 | 예상 못 한 문제도 창의적으로 처리 | 동작이 **예측 가능**, 안전장치(guardrail)를 유지 |
+| 단점 | 예측·통제가 어려움 (JSON 에이전트보다도) | 미리 안 그린 길로는 못 감 |
+
+- 원문 한 줄 기준: **"사람이 각 행동의 결과를 보고 다음에 뭘 할지 흐름을 미리 설계할 수 있으면 → LangGraph"**
+- LangGraph가 강한 경우 (원문 5개): 흐름을 명시적으로 통제해야 하는 여러 단계 추론 · 단계 사이에 **상태를 저장**해야 하는 앱 · **정해진 로직(if)과 AI를 섞는** 시스템 · **사람이 중간에 끼어드는(human-in-the-loop)** 흐름 · 여러 부품이 같이 도는 복잡한 구조
+- 원문 예: 문서에 대해 답하는 비서. LLM은 글을 제일 잘 읽으니 표·차트는 먼저 글로 바꿔야 하고, **문서 종류에 따라 바꾸는 방법이 다름** → 갈림길. 한쪽 길은 도구 호출이 없어서 에이전트가 아님, 다른 쪽(엑셀 `xls`)은 pandas로 바꿔 다루는 코드가 필요 (그림은 못 봄, 세부 갈래 미확인)
+  - 이 갈림길은 **결정적**(파일 종류로 정해짐). 갈림길을 **LLM 출력으로 정하면 비결정적**이 됨
+- 저자 의견: "LangGraph가 지금 가장 실서비스에 맞는 에이전트 프레임워크"
+
+**어떻게 동작하나: 방향 그래프(directed graph)**
+- **노드(Node)** = 처리 한 단계 (LLM 부르기, 도구 쓰기, 결정하기)
+- **엣지(Edge)** = 단계 사이에 **갈 수 있는 길**(화살표)
+- **상태(State)** = 내가 모양을 정하는 데이터. 노드에서 노드로 넘어가며 유지되고, **다음 노드를 고를 때 상태를 보고 고름**
+- 자세한 건 다음 페이지 Building Blocks
+
+**그냥 파이썬 if-else로 짜면 안 되나?**
+- 원문: "기술적으로는 맞다" — LangGraph 없이도 같은 앱을 만들 수 있음
+- 그래도 복잡해지면 편한 기본 기능: 상태 관리 · **그림으로 보기**(visualization) · 실행 기록(logging, traces) · **사람 확인 끼우기**(human-in-the-loop) 등
+
+**14번 LlamaIndex Workflow와 비교** (AI 정리·짧게, 문법은 다음 페이지에서 확인)
+
+| LlamaIndex Workflow | LangGraph | 공통 생각 |
+|---|---|---|
+| Step (`@step`) | 노드 | 한 단계 = 함수 하나 |
+| Event 타입으로 자동 연결 | 엣지(직접 그음) | 다음에 어디로 가나 |
+| `ctx.store` 공유 칠판 | State | 단계들이 같이 보는 데이터 |
+
+- 한 줄: LangGraph = **흐름을 사람이 그래프(노드·엣지·상태)로 그려 두고, LLM은 그 칸 안에서만 일하게 하는** 프레임워크. 자유보다 통제
 - 내 말로:
 
 ## 유닛 2 한 페이지 요약

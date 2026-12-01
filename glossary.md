@@ -138,3 +138,9 @@
 | Type hint (타입 표시) | `ev: StartEvent`, `-> StopEvent`처럼 값의 종류를 적어 두는 파이썬 문법. 보통은 메모지만 LlamaIndex Workflow는 이걸 읽어 Step을 연결함. `A | B` = A 또는 B | Unit 2 |
 | State (상태) / `ctx.store` | 여러 단계가 같이 보고 고치는 공유 정보(공유 칠판). LlamaIndex는 `await ctx.store.set/get("키")` | Unit 2 |
 | `draw_all_possible_flows` | LlamaIndex Workflow의 가능한 모든 흐름을 HTML 그림으로 저장 (`llama-index-utils-workflow`) | Unit 2 |
+| LangGraph / LangChain | LangGraph = LLM 앱의 흐름을 그래프(노드·엣지·상태)로 정해 통제하는 프레임워크. LangChain = 모델·검색·도구를 같은 방식으로 부르게 해 주는 부품 모음. 같은 회사, 별개 패키지, 보통 같이 씀 | Unit 2 |
+| Control vs Freedom (통제 vs 자유) | 자유 = LLM에게 맡겨 창의적이지만 예측 어려움(smolagents `CodeAgent`) / 통제 = 사람이 흐름을 정해 예측 가능·안전장치 유지(LangGraph) | Unit 2 |
+| Node / Edge (LangGraph) | 노드 = 처리 한 단계(LLM 호출·도구·결정), 엣지 = 단계 사이 갈 수 있는 길(화살표). 둘을 이은 것이 방향 그래프(directed graph) | Unit 2 |
+| Human-in-the-loop (사람 개입) | 흐름 중간에 사람이 확인·승인·수정하고 나서 계속 가게 하는 방식. 예: 메일 답장을 보내기 전에 사람이 확인 | Unit 2 |
+| Deterministic (결정적) / Non-deterministic | 결정적 = 같은 입력이면 항상 같은 길(파일 종류로 갈림길 정하기) / 비결정적 = LLM 출력으로 길을 정해 매번 다를 수 있음 | Unit 2 |
+| Guardrail (가드레일, 안전장치) | 에이전트가 정해진 범위를 벗어나지 않게 막는 장치·규칙 | Unit 2 |
