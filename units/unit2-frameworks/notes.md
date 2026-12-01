@@ -32,7 +32,7 @@
 | **2.3** | **LangGraph** (목차: Introduction 페이지 "Module Overview"로 2026-12-01 확인) | | |
 | 11 | ✅[Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) · ✅[What is LangGraph?](https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph) | 언제 LangGraph를 쓰나 (통제 vs 자유), 노드·엣지·상태 | [x] (2026-12-01 읽음) |
 | 12 | ✅[Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks)(2026-12-01) · ✅[메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph)(2026-12-01 읽음, 실습 노트북 데스크탑 대기) · ✅[문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent)(2026-12-01 읽음) | 노드·엣지·상태(state)로 흐름을 그리기 | [x] (2026-12-01 읽음, 메일 분류 실습 노트북은 데스크탑 대기) |
-| 13 | ✅[Quiz](https://huggingface.co/learn/agents-course/unit2/langgraph/quizz1)(2026-12-01) · Conclusion | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [ ] (Quiz 2026-12-01 완료, Conclusion·한 페이지 요약 남음) |
+| 13 | ✅[Quiz](https://huggingface.co/learn/agents-course/unit2/langgraph/quizz1)(2026-12-01) · ✅Conclusion(2026-12-01) | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [x] (Quiz · Conclusion · 한 페이지 요약 2026-12-01) → **Unit 2 끝** |
 
 ## 섹션별 노트
 
@@ -728,4 +728,25 @@
 ## 유닛 2 한 페이지 요약
 
 <!-- 유닛 끝나고 "프레임워크 3개를 언제 무엇을 쓰나"를 친구에게 3분 안에 설명한다고 생각하고 쓴다 -->
+
+> 2026-12-01 작성. 사용자 말로 정리한 것 + AI가 표로 다듬음
+
+**내 말로**: 유닛 2는 결국 **AI 에이전트를 만드는 3가지 다른 방법**을 본 것. 첫 번째 smolagents에서는 AI가 어떻게 움직이는지 ReAct 사이클, TAO 같은 걸 바탕으로 봤고, 다른 한편으로는 **워크플로우를 사람이 직접 만들 수도** 있었다. 워크플로우를 만들어서 AI의 움직임·흐름을 우리가 조절할 수 있다는 것까지 했다. 두 번째(LlamaIndex)는 상대적으로 덜 중요했고, 세 번째가 LangGraph
+
+**공통 바탕 (Unit 1)**: 에이전트 = LLM + 도구 + 루프(Thought → Action → Observation 반복). 프레임워크 3개 모두 이 위에 있음. 다른 건 **"흐름을 누가 정하나"**
+
+| | 2.1 smolagents | 2.2 LlamaIndex | 2.3 LangGraph |
+|---|---|---|---|
+| 한 줄 | LLM에게 맡기는 **자유** | **내 데이터(문서) 붙이기** + Workflow | 흐름을 그래프로 그리는 **통제** |
+| 루프 | 라이브러리 안에 숨어 있음 (`agent.run()`) | 에이전트는 숨어 있음 / Workflow는 Step·Event로 직접 | `assistant` ↔ `tools`를 **내 그래프 위에** 그림 |
+| 대표 기능 | `CodeAgent`(코드로 행동), 도구, RAG, 팀장-팀원, Vision | RAG 부품(인덱스·QueryEngine·LlamaHub), handoff, **Workflow**(쪽지 주고받는 담당자) | State · Node · Edge, 갈림(`add_conditional_edges`), `add_messages`, human-in-the-loop |
+| 이럴 때 | 열린 문제, 빨리 만들어 보기 ("알아서 조사해 줘") | 내 문서가 많고 검색이 중심일 때 | 순서가 정해진 일, 사람 확인·실서비스 ("분류 → 초안 → 승인") |
+| 내가 한 것 | 데스크탑 실습(CodeAgent), 노트북 여러 개 | 이론만 (실습 없음) | 원문 코드 클라우드 확인 + 메일 분류 노트북 |
+
+**핵심 생각 3개**
+1. **자유 vs 통제**: 에이전트(LLM이 순서를 정함) ↔ 워크플로우(사람이 순서를 정함). 2.2 Workflow와 2.3 LangGraph는 "사람이 순서도를 그리고 LLM은 그 칸 안에서 일한다"는 같은 생각
+2. **둘을 섞을 수 있다**: 큰 흐름은 사람이 그리고, 자유가 필요한 칸에만 에이전트 루프를 넣기 (LangGraph에선 ReAct 루프도 그래프 일부)
+3. **결국 코드 + LLM**: 메일 분류처럼 "코드 사이사이에 LLM" — 코드는 흐름·순서, LLM은 코드로 어려운 판단·글쓰기
+
+**내가 앞으로 쓸 때**: 리서치 자동화처럼 열린 일 → smolagents 쪽 / GPT·Gemini 교차 검증처럼 "둘에게 묻기 → 비교 → 다르면 다시"가 정해진 일 → LangGraph 쪽 (AI 의견)
 
