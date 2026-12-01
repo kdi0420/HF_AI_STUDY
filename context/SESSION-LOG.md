@@ -9,6 +9,11 @@
 - 남은 일 / 메모:
 -->
 
+## 2026-12-01 — Unit 2: 2.2 끝 + 2.3 LangGraph (Introduction ~ Document Analysis · Quiz) + 메일 분류 실습 노트북
+- 브랜치: `claude/eloquent-keller-1vlh1q` → main 반영 (실습 노트북은 만들 때 사용자 승인으로 먼저 main에 올림)
+- 한 일: 2.2 Conclusion 확인 → **2.2 끝**. 2.3 Introduction · What is LangGraph?(통제 vs 자유, 노드·엣지·상태, if-else와 차이) 입문자 설명 + 맛보기 그래프 클라우드 확인 노트 15번 → Building Blocks(State·Node·Edge·StateGraph, 원문 코드 `langgraph` 1.2.24로 실행, `Literal` 빼면 그림이 틀림) 노트 16번 → 메일 분류 Alfred 설명 + **사용자 요청으로 실습 노트북 `first_langgraph_ollama.ipynb`**(원문 `ChatOpenAI` → `ChatOllama` 한 줄, 새 패키지 `langgraph`·`langchain-ollama` 충돌 없음 확인, 가짜 Ollama 서버로 끝까지 실행, 원문 밖·선택: `stream`으로 지나간 길 보기 · 글자 찾기 판정 함정 → 구조화 출력으로 고치기 · Langfuse는 `.env` 키 있을 때만) 노트 17번 + 사용자 "내 말로"(코드 사이사이에 LLM) → 문서 분석 Alfred(ReAct = `assistant` ↔ `tools` 루프, `add_messages`, `ToolNode`·`tools_condition`, 도구 안 에러는 그래프를 멈춤 확인) 노트 18번 + 사용자 "내 말로"(2.1 에이전트를 그래프로 다시 만든 것 → 루프가 내 손에 있다는 점 보충) → 2.3 Quiz 완료. 용어 18개
+- 남은 일 / 메모: 2.3 Conclusion(원문 목차에 있는지 확인) → 유닛 2 한 페이지 요약 → Unit 2 끝. 메일 분류 노트북은 데스크탑 실행 대기(결과 붙여 주면 5-C 판정 분석). 문서 분석 실습은 원할 때만(VLM 필요). 클라우드에서 mermaid.ink·HF 이미지 주소는 막힘(그림은 글자 그림으로 대체)
+
 ## 2026-11-29 — Unit 2: 2.2 LlamaIndex Agents · Workflows · Quick Quiz 2 (이론만)
 - 브랜치: `claude/wizardly-fermat-mc6iyz` → main 반영
 - 한 일: 사용자 요청으로 지금까지 핵심 개념 복습(에이전트 = LLM + 도구 + 루프, Unit 1 표, 2.1 표, RAG·Agentic RAG, 2.2 흐름) → Using Agents 설명(`FunctionAgent` ↔ ToolCallingAgent, `ReActAgent` ↔ Dummy Agent, 기본 stateless → `Context`, `QueryEngineTool`·`return_direct`, handoff = 전화 돌려주기 vs smolagents 팀장-팀원) 노트 13번 → Workflows 입문자 상세 설명(식당 주방 비유, 타입 표시가 배선, `|` 갈림길·루프, `draw_all_possible_flows`, `ctx.store` 공유 칠판, `AgentWorkflow`의 `initial_state`·`state_prompt`, 원문 밖 RAG·교차 검증 예시) — 클라우드에서 `llama-index-core` 0.14.26 설치해 확인(기본 timeout 45초, StopEvent 없으면 실행 전 에러, Event 칸 타입 에러, 도구 설명서에서 `ctx` 빠짐, `run(query=)` → `ev.query`) 노트 14번 → 사용자 Quick Quiz 2 완료 → 2.2 중간 정리에 13·14 추가. 용어 10개

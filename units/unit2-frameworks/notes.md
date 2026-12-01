@@ -32,7 +32,7 @@
 | **2.3** | **LangGraph** (목차: Introduction 페이지 "Module Overview"로 2026-12-01 확인) | | |
 | 11 | ✅[Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) · ✅[What is LangGraph?](https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph) | 언제 LangGraph를 쓰나 (통제 vs 자유), 노드·엣지·상태 | [x] (2026-12-01 읽음) |
 | 12 | ✅[Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks)(2026-12-01) · ✅[메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph)(2026-12-01 읽음, 실습 노트북 데스크탑 대기) · ✅[문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent)(2026-12-01 읽음) | 노드·엣지·상태(state)로 흐름을 그리기 | [x] (2026-12-01 읽음, 메일 분류 실습 노트북은 데스크탑 대기) |
-| 13 | 퀴즈 · Conclusion | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [ ] |
+| 13 | ✅[Quiz](https://huggingface.co/learn/agents-course/unit2/langgraph/quizz1)(2026-12-01) · Conclusion | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [ ] (Quiz 2026-12-01 완료, Conclusion·한 페이지 요약 남음) |
 
 ## 섹션별 노트
 
