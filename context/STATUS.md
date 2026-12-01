@@ -3,21 +3,20 @@
 > 세션 간 인계 문서. **매 세션 자동으로 로드된다.** AI는 의미 있는 진행이 있을 때마다 이 파일을 덮어써서 최신으로 유지한다.
 > 사용자가 "이어서" / "계속"이라고만 하면 아래 "다음 할 일"의 첫 항목부터 진행한다.
 
-- 마지막 업데이트: 2026-12-01 (**Unit 2 진행중**, 2.2 LlamaIndex **끝**(Conclusion 2026-12-01) → **2.3 LangGraph 시작**: Introduction + What is LangGraph? 읽음·노트 15번. 다음은 Building Blocks)
+- 마지막 업데이트: 2026-12-01 (**Unit 2 진행중**, 2.2 LlamaIndex **끝**(Conclusion 2026-12-01) → **2.3 LangGraph 시작**: Introduction + What is LangGraph? + Building Blocks 읽음·노트 15~16번. 다음은 메일 분류 Alfred)
 - 작업 브랜치: 세션마다 작업 브랜치에서 하고 마무리 때 `main`에 반영. **데스크탑에서 실행할 파일은 만들자마자 main에 반영**(사용자 승인 하에)해야 `git pull`로 받아짐
 
 ## 지금 초점
 
 - **Unit 2 (프레임워크) 진행중** (2026-11-19 시작): `units/unit2-frameworks/`. 2.1 smolagents 0~8번 끝: 소개 → Why smolagents → CodeAgents(데스크탑 실습 완료) → ToolCallingAgents(실습 건너뜀) → Tools("내 말로" 정리, 실습 `tools_ollama.ipynb` 데스크탑 대기) → Retrieval Agents(실습 `retrieval_agents_ollama.ipynb` 데스크탑 대기) → **Multi-Agent Systems**(입문자 설명 + 노트 7번 + 실습 `multi_agent_systems_ollama.ipynb` main에 있음, 새 패키지 plotly·pandas) → **Vision Agents**(입문자 설명 + 노트 8번 + 실습 `vision_agents_ollama.ipynb` main에 있음, 3단계용 새 패키지 helium·selenium). 노트에 "2.1 중간 정리 — 내 말로"(0~4번) 있음
 - **2.2 LlamaIndex 끝** (2026-11-26~12-01, **이론만**·실습 없음): 노트 9~14번 + Quiz 1·2 + Conclusion
-- **2.3 LangGraph** (2026-12-01 시작): Introduction · What is LangGraph?(통제 vs 자유, 노드·엣지·상태, if-else와 차이) → 노트 15번·용어 6개. 원문 경고: 예제는 GPT-4o급 모델 기준 → 로컬 `qwen3.5:9b`로 실습할지는 Building Blocks/메일 분류 Alfred 때 결정
+- **2.3 LangGraph** (2026-12-01 시작): Introduction · What is LangGraph?(통제 vs 자유, 노드·엣지·상태, if-else와 차이) → 노트 15번·용어 6개 → Building Blocks(State·Node·Edge·StateGraph, 원문 코드 클라우드 확인) 노트 16번·용어 4개. 원문 경고: 예제는 GPT-4o급 모델 기준 → 로컬 `qwen3.5:9b`로 실습할지는 Building Blocks/메일 분류 Alfred 때 결정
 - Unit 1 완료 (2026-11-16, 기초 인증서). Conclusion 원문·한 페이지 요약 다듬기는 아직
 - 환경: 집 데스크탑 Ollama + `qwen3.5:9b`(100% GPU). Unit 2는 **새 venv** `units\unit2-frameworks\code\.venv` (requirements.txt는 smolagents부터, LlamaIndex·LangGraph는 그 섹션에서 추가). 2026-11-22 데스크탑에서 만들고 설치 완료
 
 ## 다음 할 일
 
-- [ ] **2.3 다음**: [Building Blocks of LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks) 입문자 설명 → 노트 16번. 14번 Workflow와 비교(노드 ≈ Step, 엣지 ≈ Event 연결, 상태 ≈ Context)
-- [ ] 그다음 [메일 분류 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph) → [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) → [Quiz](https://huggingface.co/learn/agents-course/unit2/langgraph/quizz1). **실습 여부는 메일 분류 Alfred 시작 때 사용자에게 확인**(원문은 GPT-4o 기준, 로컬 Ollama로 바꾸면 노트북 필요). 노트 9~15번 "내 말로:" 비어 있음
+- [ ] **2.3 다음**: [메일 분류 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph) → [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) → [Quiz](https://huggingface.co/learn/agents-course/unit2/langgraph/quizz1). **실습 여부는 메일 분류 Alfred 시작 때 사용자에게 확인**(원문은 GPT-4o 기준, 로컬 Ollama로 바꾸면 노트북 필요). 노트 9~16번 "내 말로:" 비어 있음
 - [ ] (선택) 2.1에 빠뜨린 원문 페이지: Quick Quiz 1(Why 다음) · Final Quiz · Conclusion (코스 `_toctree.yml`로 확인, 진도표에 없음)
 - [ ] (사용자가 원할 때) Vision 실습 `units/unit2-frameworks/code/vision_agents_ollama.ipynb` 데스크탑 실행: `git pull` → venv 켜고 `pip install -r requirements.txt`(helium·selenium) → Jupyter. **코스만 따라가려면 0→1→2**, 0단계에서 `qwen3.5:9b`가 `vision`인지 확인(아니면 `qwen2.5vl:7b` 약 6GB 받을지 결정). 3단계(브라우저)는 선택·크롬 필요
 - [ ] (사용자가 원할 때) Multi-Agent 실습 `units/unit2-frameworks/code/multi_agent_systems_ollama.ipynb` 데스크탑 실행: `git pull` → venv 켜고 `pip install -r requirements.txt`(plotly·pandas) → Jupyter. **코스만 따라가려면 0→1→2→3→4**(4단계는 웹 검색이라 10~20분, DuckDuckGo에 막히면 5단계 = 인터넷 없는 팀원), 5·6은 원문 밖·선택. 결과 붙여 주면 분석(팀장이 팀원을 몇 번·무슨 말로 불렀나, `Initial plan`, 검사 통과/실패, 6-B 토큰)

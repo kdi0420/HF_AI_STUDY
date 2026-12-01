@@ -31,7 +31,7 @@
 | 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · ✅[Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2)(2026-11-29) · ✅[Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion)(2026-12-01) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [x] (Agents·Workflows·Quiz 2 2026-11-29, Conclusion 2026-12-01) → **2.2 끝** |
 | **2.3** | **LangGraph** (목차: Introduction 페이지 "Module Overview"로 2026-12-01 확인) | | |
 | 11 | ✅[Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) · ✅[What is LangGraph?](https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph) | 언제 LangGraph를 쓰나 (통제 vs 자유), 노드·엣지·상태 | [x] (2026-12-01 읽음) |
-| 12 | [Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks) · [메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph) · [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] |
+| 12 | ✅[Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks)(2026-12-01) · [메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph) · [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] (Building Blocks 2026-12-01) |
 | 13 | 퀴즈 · Conclusion | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [ ] |
 
 ## 섹션별 노트
@@ -613,6 +613,37 @@
 
 - 원문 밖·미리보기 (클라우드에서 `langgraph` 1.2.24로 확인, 2026-12-01): 문서 비서 갈림길을 LLM 없이 가짜 노드로 그리면 `StateGraph(State)` → `add_node` 3개(`to_text` · `pandas_code` · `answer`) → `add_conditional_edges(START, route, {"excel": ..., "other": ...})`로 갈림길 → `add_edge`로 둘 다 `answer` → `END` → `compile()` → `invoke({"file": "sales.xls"})`. 노드 함수는 **상태를 받아 바꿀 칸만 돌려줌**. `get_graph().draw_mermaid()`로 그림 글자 출력. 자세한 문법은 Building Blocks에서
 - 한 줄: LangGraph = **흐름을 사람이 그래프(노드·엣지·상태)로 그려 두고, LLM은 그 칸 안에서만 일하게 하는** 프레임워크. 자유보다 통제
+- 내 말로:
+
+### 16. Building Blocks of LangGraph — 2026-12-01 읽음
+
+> 원문: [Building Blocks of LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks). 원문 코드는 클라우드에서 `langgraph` 1.2.24로 그대로 돌려 봄(2026-12-01)
+
+- 앱은 **entrypoint(시작점)** 에서 출발 → 실행 상황에 따라 이 함수, 저 함수로 가다가 **END**에 닿으면 끝
+- 부품 4개
+
+| 부품 | 원문 | 코드 | 비유 |
+|---|---|---|---|
+| **State** | 앱을 흐르는 모든 정보. 가장 중심 개념. **내가 정의** → 결정에 필요한 데이터가 다 들어 있게 칸을 잘 짜야 함 | `class State(TypedDict): graph_state: str` | 공유 기록지의 **양식** |
+| **Node** | 파이썬 함수. 상태를 받고 → 일을 하고 → **상태의 바뀐 부분만** 돌려줌 | `def node_1(state): return {"graph_state": ... + " I am"}` | 기록지를 받아 한 줄 쓰는 담당자 |
+| **Edge** | 노드를 잇는 길. **Direct**(항상 A→B) / **Conditional**(현재 상태를 보고 다음 노드 고름) | `add_edge` / `add_conditional_edges` + 길 고르는 함수 | 화살표 / 갈림목 표지판 |
+| **StateGraph** | 전체 흐름을 담는 **그릇** | `builder = StateGraph(State)` → `add_node` · `add_edge` → `compile()` | 노선도 판 |
+
+- 노드 안에 들어갈 수 있는 것: LLM 호출 · 도구 호출 · 조건 판단 · 사람 입력
+- `START` · `END`는 LangGraph가 미리 만들어 둔 특수 노드 (`from langgraph.graph import StateGraph, START, END`)
+- 원문 예제 흐름: `START → node_1(" I am" 붙임) → decide_mood(50:50 동전) → node_2(" happy!") 또는 node_3(" sad!") → END`
+  - `graph.invoke({"graph_state": "Hi, this is Lance."})` → `'Hi, this is Lance. I am sad!'` 또는 `... happy!` (두 번 돌려 둘 다 나옴, 확인함)
+  - `decide_mood`는 **노드가 아니라 엣지에 붙은 함수**: 상태를 보고 **다음 노드 이름(글자)** 을 돌려줌. 원문은 실제로는 상태를 안 보고 `random`으로 정함(그래서 비결정적)
+  - `-> Literal["node_2", "node_3"]` = "이 함수는 이 두 글자 중 하나만 돌려준다"는 타입 표시 → LangGraph가 이걸 읽고 **갈 수 있는 길을 앎**
+- 순서: **틀 만들기**(`StateGraph(State)`) → **노드 등록**(`add_node("이름", 함수)`) → **길 긋기**(`add_edge`, `add_conditional_edges`) → **완성**(`compile()`) → **실행**(`invoke({처음 상태})`) / 그림은 `graph.get_graph().draw_mermaid_png()`
+- 14번 LlamaIndex Workflow와 비교: Step ↔ 노드, **타입 표시로 자동 연결 ↔ `add_edge`로 직접 긋기**, `ctx.store` ↔ State(노드에 매번 통째로 들어옴), `StopEvent` ↔ `END`
+- 원문 밖·확인함(짧게)
+  - 노드가 안 돌려준 칸은 **그대로 유지**됨 (`{"a": "changed"}`만 돌려줘도 `b`는 남음)
+  - `Literal`을 빼도 실행은 되지만 **그림이 틀림**(node_1 → END로만 그려지고 node_2·3이 떨어져 나옴) → 그림용으로 꼭 붙이기
+  - 갈림 함수가 없는 노드 이름을 돌려주면 에러 없이 경고만 찍고 그냥 끝남 → 이름 오타 주의
+  - `draw_mermaid_png()`는 기본으로 인터넷(mermaid.ink)에 그림을 맡겨 그림 → 인터넷 필요
+- 다음: 메일 분류 Alfred (메일 받기 → 스팸 분류 → 진짜면 답장 초안)
+- 한 줄: **State(양식)를 정하고, Node(함수)를 등록하고, Edge(길)를 그은 뒤 compile → invoke**
 - 내 말로:
 
 ## 유닛 2 한 페이지 요약

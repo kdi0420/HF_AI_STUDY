@@ -144,3 +144,7 @@
 | Human-in-the-loop (사람 개입) | 흐름 중간에 사람이 확인·승인·수정하고 나서 계속 가게 하는 방식. 예: 메일 답장을 보내기 전에 사람이 확인 | Unit 2 |
 | Deterministic (결정적) / Non-deterministic | 결정적 = 같은 입력이면 항상 같은 길(파일 종류로 갈림길 정하기) / 비결정적 = LLM 출력으로 길을 정해 매번 다를 수 있음 | Unit 2 |
 | Guardrail (가드레일, 안전장치) | 에이전트가 정해진 범위를 벗어나지 않게 막는 장치·규칙 | Unit 2 |
+| `StateGraph` / `START` · `END` | LangGraph 흐름 전체를 담는 그릇. `StateGraph(State)`로 만들고 노드·엣지를 붙인 뒤 `compile()` → `invoke({처음 상태})`로 실행. `START`·`END`는 미리 있는 시작·끝 노드 | Unit 2 |
+| Conditional edge (조건부 엣지) | 현재 상태를 보고 다음 노드를 고르는 길. 길 고르는 함수가 **다음 노드 이름**을 돌려줌 (`add_conditional_edges("node_1", decide_mood)`) | Unit 2 |
+| `TypedDict` / `Literal` | `TypedDict` = 칸 이름과 종류가 정해진 딕셔너리 양식(LangGraph State 정의에 씀). `Literal["a", "b"]` = "이 값들 중 하나"라는 타입 표시(LangGraph는 이걸로 갈림길 목적지를 앎) | Unit 2 |
+| `compile()` / `invoke()` | compile = 그린 그래프를 검사하고 실행 가능한 형태로 완성 / invoke = 처음 상태를 넣고 한 번 실행해 마지막 상태를 받음 | Unit 2 |
