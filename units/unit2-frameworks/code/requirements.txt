@@ -21,5 +21,9 @@ pandas
 # 8번 Vision Agents 3단계(선택): 브라우저 조종 (2026-11-22 추가)
 helium
 selenium
+# 2.3 LangGraph: 그래프 프레임워크 + LangChain용 Ollama 연결 (2026-12-01 추가, 클라우드에서 위 패키지들과 같이 설치·충돌 없음 확인)
+#   Langfuse(실행 기록, 선택)는 넣지 않음 → 쓸 때만 pip install langfuse
+langgraph
+langchain-ollama
 # 노트북(.ipynb)을 한 칸씩 실행하기 위한 Jupyter
 notebook

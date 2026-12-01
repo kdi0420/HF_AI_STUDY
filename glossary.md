@@ -148,3 +148,7 @@
 | Conditional edge (조건부 엣지) | 현재 상태를 보고 다음 노드를 고르는 길. 길 고르는 함수가 **다음 노드 이름**을 돌려줌 (`add_conditional_edges("node_1", decide_mood)`) | Unit 2 |
 | `TypedDict` / `Literal` | `TypedDict` = 칸 이름과 종류가 정해진 딕셔너리 양식(LangGraph State 정의에 씀). `Literal["a", "b"]` = "이 값들 중 하나"라는 타입 표시(LangGraph는 이걸로 갈림길 목적지를 앎) | Unit 2 |
 | `compile()` / `invoke()` | compile = 그린 그래프를 검사하고 실행 가능한 형태로 완성 / invoke = 처음 상태를 넣고 한 번 실행해 마지막 상태를 받음 | Unit 2 |
+| Path map (갈림 사전) | `add_conditional_edges`의 세 번째 칸 `{"spam": "handle_spam", ...}`. 갈림 함수가 돌려준 이름표를 실제 노드 이름으로 바꿔 줌 | Unit 2 |
+| Structured output (구조화 출력) | LLM이 글 대신 정해진 양식(JSON)으로만 답하게 하는 것. LangChain `model.with_structured_output(양식)` → 답을 칸별로 바로 받음. 글자 찾기 파싱보다 튼튼함 | Unit 2 |
+| Observability (관찰 가능성) / Langfuse | 에이전트가 실제로 뭘 했는지(노드 순서·프롬프트·시간·토큰) 기록해 들여다볼 수 있게 하는 것. Langfuse = 그 기록을 웹으로 보여 주는 서비스(계정·키 필요) | Unit 2 |
+| `HumanMessage` / `AIMessage` (LangChain) | LangChain식 메시지 상자. `HumanMessage` = role user, `AIMessage` = role assistant(LLM 답, 글은 `.content`) | Unit 2 |

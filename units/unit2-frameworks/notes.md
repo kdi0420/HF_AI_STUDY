@@ -31,7 +31,7 @@
 | 10-2 | ✅[Agents](https://huggingface.co/learn/agents-course/unit2/llama-index/agents)(2026-11-29) · ✅[Workflows](https://huggingface.co/learn/agents-course/unit2/llama-index/workflows)(2026-11-29) · ✅[Quick Quiz 2](https://huggingface.co/learn/agents-course/unit2/llama-index/quiz2)(2026-11-29) · ✅[Conclusion](https://huggingface.co/learn/agents-course/unit2/llama-index/conclusion)(2026-12-01) | 에이전트 vs 워크플로우(사람이 짠 순서도) | [x] (Agents·Workflows·Quiz 2 2026-11-29, Conclusion 2026-12-01) → **2.2 끝** |
 | **2.3** | **LangGraph** (목차: Introduction 페이지 "Module Overview"로 2026-12-01 확인) | | |
 | 11 | ✅[Introduction to LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/introduction) · ✅[What is LangGraph?](https://huggingface.co/learn/agents-course/unit2/langgraph/when_to_use_langgraph) | 언제 LangGraph를 쓰나 (통제 vs 자유), 노드·엣지·상태 | [x] (2026-12-01 읽음) |
-| 12 | ✅[Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks)(2026-12-01) · [메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph) · [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] (Building Blocks 2026-12-01) |
+| 12 | ✅[Building Blocks](https://huggingface.co/learn/agents-course/unit2/langgraph/building_blocks)(2026-12-01) · ✅[메일 분류 Alfred (First Graph)](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph)(2026-12-01 읽음, 실습 노트북 데스크탑 대기) · [문서 분석 Alfred](https://huggingface.co/learn/agents-course/unit2/langgraph/document_analysis_agent) | 노드·엣지·상태(state)로 흐름을 그리기 | [ ] (Building Blocks · 메일 분류 Alfred 2026-12-01) |
 | 13 | 퀴즈 · Conclusion | 틀린 문제 → `quiz.md`, 유닛 2 한 페이지 요약 | [ ] |
 
 ## 섹션별 노트
@@ -644,6 +644,31 @@
   - `draw_mermaid_png()`는 기본으로 인터넷(mermaid.ink)에 그림을 맡겨 그림 → 인터넷 필요
 - 다음: 메일 분류 Alfred (메일 받기 → 스팸 분류 → 진짜면 답장 초안)
 - 한 줄: **State(양식)를 정하고, Node(함수)를 등록하고, Edge(길)를 그은 뒤 compile → invoke**
+- 내 말로:
+
+### 17. Building Your First LangGraph — 메일 분류 Alfred — 2026-12-01 읽음
+
+> 원문: [Building Your First LangGraph](https://huggingface.co/learn/agents-course/unit2/langgraph/first_graph). 실습: `code/first_langgraph_ollama.ipynb` (원문 `ChatOpenAI` → `ChatOllama` 한 줄만 바꿈, 클라우드에서 가짜 Ollama 서버로 끝까지 실행 확인, 데스크탑 대기)
+
+- 할 일 4개: 메일 읽기 → 스팸/진짜 분류 → 진짜면 답장 초안 → 주인(Mr. Wayne = 코드에선 Mr. Hugg)에게 알림(`print`만)
+- 원문: **도구가 없으니 엄밀히는 에이전트가 아님** → 목적은 에이전트보다 LangGraph 사용법 익히기 (LLM이 판단하는 Workflow)
+- 흐름: `START → read_email → classify_email ─spam→ handle_spam → END` / `─legitimate→ draft_response → notify_mr_hugg → END`
+- **State `EmailState` 6칸**: `email`(보낸 사람·제목·본문) · `email_category` · `spam_reason` · `is_spam` · `email_draft` · `messages`(LLM과 주고받은 글 기록). `Optional` = 처음엔 `None`이다가 노드가 채움. 팁: 필요한 건 다 담되 부풀리지 말 것
+- **노드 5개**: LLM을 부르는 건 `classify_email`(판정)·`draft_response`(초안) 2개뿐, 나머지 3개는 `print`만 하고 `{}` 돌려줌
+  - `classify_email`의 결과 뽑기는 **글자 찾기**: 답에 `"spam"`이 있고 `"not spam"`이 없으면 스팸, `"reason:"` 뒤가 이유, 카테고리 단어 중 처음 나오는 것. 원문 주석도 "실제 앱이면 더 튼튼하게"
+  - LLM은 LangChain `HumanMessage` + `model.invoke(messages)` → `.content`
+- **갈림**: `route_email`이 `is_spam`을 보고 **이름표**(`"spam"`/`"legitimate"`)를 돌려줌 → `add_conditional_edges("classify_email", route_email, {"spam": "handle_spam", "legitimate": "draft_response"})`의 **사전(path map)** 이 이름표 → 노드로 바꿈. 이름표는 사전 열쇠 중 하나여야 함 (16번은 노드 이름을 바로 돌려주고 `Literal`로 갈 곳을 알림)
+- `END`가 두 군데 = 끝나는 곳이 여러 개여도 됨 (terminal states)
+- 실행: `compiled_graph.invoke({"email": ..., 나머지 None, "messages": []})` → 마지막 기록지 전체가 돌아옴
+- **Langfuse** (원문 6단계): observability 도구. `invoke(..., config={"callbacks": [langfuse_handler]})` 한 칸 더하면 노드 순서·프롬프트·시간이 웹에 기록됨. 계정·키 필요 → 노트북에선 선택, 키는 `.env`. 원문 Langfuse 칸의 `"draft_response": None`은 `"email_draft"` 오타
+- 핵심 정리(원문): State 관리 · LLM 부르는 노드 · 조건부 갈림 · `END`로 끝 표시
+- 원문 밖·확인함(짧게)
+  - 글자 찾기 함정: `"no signs of spam"` · `"not a spam email"` · `"Is it spam? No."` → 전부 **스팸으로 판정**됨 → 고치는 법: `model.with_structured_output(SpamCheck)`(pydantic 양식) = LLM이 JSON 양식으로만 답 → `is_spam`을 바로 받음. **판정 노드만 바꿔 끼우면** 나머지 그래프는 그대로
+  - `ChatOllama(..., reasoning=False)` → Ollama에 `think: false`로 전달, `with_structured_output` → Ollama `format`에 JSON 양식으로 전달 (가짜 서버 요청 기록으로 확인)
+  - `graph.stream(..., stream_mode="updates")` = 노드가 끝날 때마다 바꾼 칸을 보여 줌 → 계정 없는 간이 실행 기록
+  - `draw_mermaid_png()`는 mermaid.ink 인터넷 필요 → 안 되면 `draw_mermaid()` 글자 그림
+- 다음 섹션 예고(원문): 사람 개입(human-in-the-loop)과 여러 조건에 따른 더 복잡한 갈림
+- 한 줄: **흐름은 사람이 그래프로, 판단(판정·초안)은 LLM이.** 노드 하나만 갈아 끼우기 쉬운 게 그래프의 장점
 - 내 말로:
 
 ## 유닛 2 한 페이지 요약
