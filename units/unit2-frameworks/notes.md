@@ -611,6 +611,7 @@
 | Event 타입으로 자동 연결 | 엣지(직접 그음) | 다음에 어디로 가나 |
 | `ctx.store` 공유 칠판 | State | 단계들이 같이 보는 데이터 |
 
+- 원문 밖·미리보기 (클라우드에서 `langgraph` 1.2.24로 확인, 2026-12-01): 문서 비서 갈림길을 LLM 없이 가짜 노드로 그리면 `StateGraph(State)` → `add_node` 3개(`to_text` · `pandas_code` · `answer`) → `add_conditional_edges(START, route, {"excel": ..., "other": ...})`로 갈림길 → `add_edge`로 둘 다 `answer` → `END` → `compile()` → `invoke({"file": "sales.xls"})`. 노드 함수는 **상태를 받아 바꿀 칸만 돌려줌**. `get_graph().draw_mermaid()`로 그림 글자 출력. 자세한 문법은 Building Blocks에서
 - 한 줄: LangGraph = **흐름을 사람이 그래프(노드·엣지·상태)로 그려 두고, LLM은 그 칸 안에서만 일하게 하는** 프레임워크. 자유보다 통제
 - 내 말로:
 
