@@ -16,7 +16,7 @@
 | 2 | [Agentic Retrieval Augmented Generation (RAG)](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agentic-rag) | RAG vs Agentic RAG (원문: 이미 배웠으면 건너뛰어도 됨) | [x] (2026-12-03 읽음) |
 | 3 | [Creating a RAG Tool for Guest Stories](https://huggingface.co/learn/agents-course/unit3/agentic-rag/invitees) | 손님 데이터셋 → `Document` → `BM25Retriever` → 도구로 감싸기 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
 | 4 | [Building and Integrating Tools for Your Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/tools) | 웹 검색 · 날씨(가짜 데이터) · Hub 통계 도구 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
-| 5 | [Creating Your Gala Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agent) | 도구 4개를 한 에이전트로 조립, 여러 도구를 섞어 쓰는 질문, 대화 기억 | [ ] |
+| 5 | [Creating Your Gala Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agent) | 도구 4개를 한 에이전트로 조립, 여러 도구를 섞어 쓰는 질문, 대화 기억 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
 | 6 | [Conclusion](https://huggingface.co/learn/agents-course/unit3/agentic-rag/conclusion) | 유닛 3 한 페이지 요약 | [ ] |
 
 ## 시작 전 복습 (2026-12-03, Unit 1~2에서 Unit 3에 쓰이는 것만)
@@ -112,8 +112,38 @@
 - 실습: `code/gala_tools_ollama.ipynb` + `code/tools.py`(4-B 고친 Hub 도구 + 선택 `LatestNewsTool`) (2026-12-03 만듦, 3번과 같은 venv·새 패키지 없음, 클라우드에서 가짜 모델로 모든 칸 실행 확인. 웹·뉴스 검색은 클라우드 네트워크가 막혀 가짜로 대신함). **코스만 따라가려면 0 → 6단계**, 7(뉴스 도구)은 선택
 - 내 말로:
 
-### 5. Creating Your Gala Agent
+### 5. Creating Your Gala Agent — 2026-12-03 읽음
 
+- 이번 섹션: 3·4번 도구(손님 · 웹 검색 · 날씨 · Hub 통계)를 **다시 짜지 않고** `tools.py` · `retriever.py`에서 **`import`** 해서 에이전트 하나로 조립 → 모듈식 구조의 쓸모
+- 조립 코드 (smolagents 탭)
+
+```python
+from tools import DuckDuckGoSearchTool, WeatherInfoTool, HubStatsTool
+from retriever import load_guest_dataset
+alfred = CodeAgent(
+    tools=[guest_info_tool, weather_info_tool, hub_stats_tool, search_tool], model=model,
+    add_base_tools=True,   # 기본 도구 추가 (Unit 2에서 배움)
+    planning_interval=3)   # 3 Step마다 계획 (Unit 2 Multi-Agent에서 배움)
+```
+
+- End-to-End 예시 4개 (질문 → 써야 할 도구)
+
+| # | 질문 | 써야 할 도구 | 원문 예상 답 / 볼 점 |
+|---|---|---|---|
+| 1 | Lady Ada Lovelace에 대해 | 손님 | 수학자 · 최초의 프로그래머 · **이메일** (LangGraph 탭 답은 생몰년만 있고 이메일 없음 → 손님 도구 대신 모델 상식을 쓴 것으로 보임) |
+| 2 | 파리 오늘 밤 날씨, 불꽃놀이 괜찮아? | 날씨 | 가짜 날씨라 실행마다 다름 (탭마다 맑음/비로 답이 다름) |
+| 3 | 손님 중 Qwen 사람, 인기 모델은? | Hub 통계 | 원문 `Qwen2.5-VL-7B-Instruct` → 지금은 다름 (다운로드 수는 계속 바뀜) |
+| 4 | Tesla 박사와 최신 무선 에너지 얘기 준비 | **손님 + 웹 검색** | 손님 정보(비둘기·대학 친구·특허) + 최신 발전 + **대화 시작 문장** → 이 유닛의 핵심 = Agentic RAG |
+
+- 대화 기억 (Advanced Features): `alfred_with_memory.run("Tell me about Lady Ada Lovelace.")` → `run("What projects is she currently working on?", reset=False)` → **she**가 누군지 앞 대화로 앎. LlamaIndex = `Context(alfred)`를 `ctx=`로, LangGraph = 앞 `response["messages"]`에 새 질문을 붙여 다시 `invoke`
+- 원문 질문 "세 프레임워크 모두 기억을 에이전트에 **붙박이로** 안 넣은 이유는?" (원문 답 없음, AI 정리): ① 기억 = 지난 대화를 매번 다시 보냄 → 길이·비용 ② 앱으로 배포하면 **여러 사용자가 같은 에이전트**를 씀 → 대화가 섞이면 안 됨 ③ 매번 깨끗하게 시작하는 게 예측·재현·테스트가 쉬움 ④ 기억을 어디에 얼마나 둘지 개발자가 고르게
+  - 원문 LlamaIndex 설명 "within a run(한 실행 안에서)"은 헷갈리는 표현 → 실제로는 `Context`가 **여러 실행 사이**의 기억을 이어 줌 (2.2에서 본 것)
+- 이 페이지 끝 Conclusion: Alfred가 할 수 있는 것 5가지 = 손님 정보 · 날씨 · AI 빌더와 모델 · 웹 최신 정보 · 대화 기억
+- 원문 밖·확인 (2026-12-03 클라우드, smolagents 1.26)
+  - `add_base_tools=True` → CodeAgent에 `web_search` · `visit_webpage`가 추가됨 (파이썬 실행 도구는 ToolCallingAgent에만). 내 `search_tool`과 이름(`web_search`)이 같아서 **기본 도구가 덮어씀** (같은 클래스라 차이 없음) → 최종 도구 6개: 손님 · 날씨 · Hub · `web_search` · `visit_webpage` · `final_answer`
+  - `visit_webpage`는 `markdownify` 패키지가 필요 → `requirements.txt`에 추가
+  - 기억 예시의 두 번째 질문은 **함정**: 손님 카드에 "요즘 프로젝트"는 없고, 역사 속 Ada Lovelace는 1852년 사망 → 솔직히 모른다고 하나, 지어내나가 볼거리 (원문은 예상 답을 안 보여 줌)
+- 실습: `code/gala_agent_ollama.ipynb` + `code/app.py`(원문 Space `app.py`의 Ollama판, 선택: Gradio 채팅 화면) (2026-12-03 만듦, 같은 venv + **새 패키지 `markdownify`**, `num_ctx=16384`, 클라우드에서 가짜 모델로 모든 칸 + `import app` 확인). **코스만 따라가려면 0 → 7단계**, 8(기억 없이 비교)은 선택
 - 내 말로:
 
 ### 6. Conclusion

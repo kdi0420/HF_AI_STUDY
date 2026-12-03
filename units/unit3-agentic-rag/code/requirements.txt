@@ -13,5 +13,8 @@ rank_bm25
 ddgs
 huggingface_hub
 python-dotenv
+# 5번 갈라 에이전트: add_base_tools=True가 넣는 웹페이지 읽기 도구(visit_webpage)용 (2026-12-03 추가)
+markdownify
+# (선택) app.py로 채팅 화면을 띄울 때만: pip install "smolagents[gradio]==1.26.0"
 # 노트북(.ipynb)을 한 칸씩 실행하기 위한 Jupyter
 notebook

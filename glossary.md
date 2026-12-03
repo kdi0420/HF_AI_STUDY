@@ -163,3 +163,6 @@
 | Dummy (가짜) 도구·데이터 | 진짜 API 대신 정해진 값이나 무작위 값을 돌려주는 연습용 도구. Unit 3 날씨 도구 = 3가지 날씨 중 `random.choice`. 구조를 배우기엔 충분하지만 답은 믿으면 안 됨 | Unit 3 |
 | `try` / `except` | "해 보고, 에러가 나면 이렇게 처리해"라는 파이썬 구조. 도구 안에서 쓰면 프로그램이 멈추지 않고 에러를 **글로 바꿔** 돌려줌 → 에이전트에게는 관찰(Observation)이 됨 | Unit 3 |
 | `list_models` (huggingface_hub) | HF Hub의 모델 목록을 조건으로 가져오는 함수. `author="facebook"`(대소문자 구분), `sort="downloads"`(많은 순), `limit=1`(1개만). 최신 버전엔 원문의 `direction` 인자가 없음 | Unit 3 |
+| `reset=False` (smolagents 대화 기억) | `agent.run(질문, reset=False)` = 앞 실행의 기억(`agent.memory`)을 지우지 않고 이어서 씀. 기본 `reset=True`라 매 실행이 새 대화. LlamaIndex는 `Context`, LangGraph는 메시지 목록을 직접 넘기거나 `MemorySaver` | Unit 3 |
+| `MemorySaver` (LangGraph) | 그래프 실행 상태(메시지 등)를 저장해 두는 부품(checkpointer). 대화 ID별로 기억을 따로 보관 → 여러 사용자 대화가 섞이지 않음 | Unit 3 |
+| End-to-End (E2E) 예시 | 부품 하나씩이 아니라 **처음 질문부터 마지막 답까지 전체**를 실제로 돌려 보는 것 | Unit 3 |
