@@ -3,12 +3,12 @@
 > 세션 간 인계 문서. **매 세션 자동으로 로드된다.** AI는 의미 있는 진행이 있을 때마다 이 파일을 덮어써서 최신으로 유지한다.
 > 사용자가 "이어서" / "계속"이라고만 하면 아래 "다음 할 일"의 첫 항목부터 진행한다.
 
-- 마지막 업데이트: 2026-12-03 (**Unit 3 시작** — `units/unit3-agentic-rag/` 만듦, 원문 목차 6섹션 확인(퀴즈 없음), 시작 전 복습표 + 유닛 개요를 사용자에게 설명. 다음: 1번 Introduction 원문 읽기)
+- 마지막 업데이트: 2026-12-03 (**Unit 3 시작** — 폴더·복습표·개요 → **실습은 smolagents로 결정** → 1번 Introduction 입문자 설명 + 노트 1번. 다음: 2번 Agentic RAG(복습, 짧게))
 - 작업 브랜치: 세션마다 작업 브랜치에서 하고 마무리 때 `main`에 반영. **데스크탑에서 실행할 파일은 만들자마자 main에 반영**(사용자 승인 하에)해야 `git pull`로 받아짐
 
 ## 지금 초점
 
-- **Unit 3 (Agentic RAG) 진행중** (2026-12-03 시작): `units/unit3-agentic-rag/notes.md`. 목차: 1 Introduction → 2 Agentic RAG(복습, 건너뛰어도 됨) → 3 손님 RAG 도구(BM25) → 4 웹 검색·날씨(가짜)·Hub 통계 도구 → 5 갈라 에이전트 조립(+기억) → 6 Conclusion. 새 개념보다 **조립 유닛**, 코드는 프레임워크 3탭 → 하나 골라 따라가기(AI 추천: smolagents). 실습 여부·프레임워크는 아직 미정
+- **Unit 3 (Agentic RAG) 진행중** (2026-12-03 시작): `units/unit3-agentic-rag/notes.md`. 목차: 1 Introduction → 2 Agentic RAG(복습, 건너뛰어도 됨) → 3 손님 RAG 도구(BM25) → 4 웹 검색·날씨(가짜)·Hub 통계 도구 → 5 갈라 에이전트 조립(+기억) → 6 Conclusion. 새 개념보다 **조립 유닛**, 코드는 프레임워크 3탭 → **실습은 smolagents로 함**(2026-12-03 사용자 결정, 데스크탑 Ollama로 바꿔서). 1번 Introduction 끝(노트 1번, "내 말로" 비어 있음)
 - **Unit 2 (프레임워크) 완료** (2026-11-19 ~ 12-01, 노트 끝 "유닛 2 한 페이지 요약" 있음): `units/unit2-frameworks/`. 2.1 smolagents 0~8번 끝: 소개 → Why smolagents → CodeAgents(데스크탑 실습 완료) → ToolCallingAgents(실습 건너뜀) → Tools("내 말로" 정리, 실습 `tools_ollama.ipynb` 데스크탑 대기) → Retrieval Agents(실습 `retrieval_agents_ollama.ipynb` 데스크탑 대기) → **Multi-Agent Systems**(입문자 설명 + 노트 7번 + 실습 `multi_agent_systems_ollama.ipynb` main에 있음, 새 패키지 plotly·pandas) → **Vision Agents**(입문자 설명 + 노트 8번 + 실습 `vision_agents_ollama.ipynb` main에 있음, 3단계용 새 패키지 helium·selenium). 노트에 "2.1 중간 정리 — 내 말로"(0~4번) 있음
 - **2.2 LlamaIndex 끝** (2026-11-26~12-01, **이론만**·실습 없음): 노트 9~14번 + Quiz 1·2 + Conclusion
 - **2.3 LangGraph** (2026-12-01 시작): Introduction · What is LangGraph?(통제 vs 자유, 노드·엣지·상태, if-else와 차이) → 노트 15번·용어 6개 → Building Blocks(State·Node·Edge·StateGraph, 원문 코드 클라우드 확인) 노트 16번·용어 4개 → 메일 분류 Alfred 노트 17번·용어 4개 + **사용자가 "내 말로" 정리**(코드 사이사이에 LLM, Langfuse는 안 함) + **사용자가 실습 원함** → `code/first_langgraph_ollama.ipynb`(원문 `ChatOpenAI` → `ChatOllama`, 새 패키지 `langgraph`·`langchain-ollama`, 클라우드 가짜 Ollama 서버로 끝까지 실행 확인) → 문서 분석 Alfred(ReAct = assistant↔tools 루프, `add_messages`, `ToolNode`·`tools_condition`) 노트 18번·용어 4개 + 사용자 "내 말로"(2.1 ReAct를 그래프로 표현한 것 → 맞음 + 루프가 내 손에 있다는 점 보충), 실습은 안 만듦(원하면 만들기, VLM 필요) → **Quiz · Conclusion 완료**(2026-12-01, 오답 기록 없음) → 한 페이지 요약(사용자 말로 + 비교표)
@@ -17,7 +17,7 @@
 
 ## 다음 할 일
 
-- [ ] **Unit 3 1번 Introduction** 원문 읽기(사용자가 붙여 주면 입문자 상세 설명) → 2번(복습이라 짧게) → 3번. 3번 들어가기 전에 **실습 여부·프레임워크** 정하기 (실습하면 `code/requirements.txt` 만들기, Ollama로 바꿈)
+- [ ] **Unit 3 2번 Agentic RAG** (사용자가 원문 붙여 주면, 복습이라 짧게) → 3번 손님 RAG 도구. 3번부터 smolagents 실습: `units/unit3-agentic-rag/code/`에 `requirements.txt` + 노트북(Ollama `LiteLLMModel`), 데스크탑용이라 **만들면 승인받고 바로 main 반영**. 새 venv 만들지 Unit 2 venv 재사용할지는 그때 정하기
 - [ ] (선택) 문서 분석 Alfred 실습 — 원할 때만(VLM 필요: `qwen3.5:9b`가 vision인지 먼저 확인). 노트 9~16번 "내 말로:" 비어 있음(17·18번은 정리함)
 - [ ] **2.3 실습**: `units/unit2-frameworks/code/first_langgraph_ollama.ipynb` 데스크탑 실행: `git pull` → venv 켜고 `pip install -r requirements.txt`(**새 패키지 `langgraph`·`langchain-ollama`**) → Jupyter. **코스만 따라가려면 0→1→2→3→4→5**, 6·7은 원문 밖·선택, 8(Langfuse)은 계정·키 필요해 선택. 결과 붙여 주면 분석(5-C 판정 LLM 답 원문, 진짜 메일이 스팸으로 잘못 갔는지 → 7단계)
 - [ ] (선택) 2.1에 빠뜨린 원문 페이지: Quick Quiz 1(Why 다음) · Final Quiz · Conclusion (코스 `_toctree.yml`로 확인, 진도표에 없음)

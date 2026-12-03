@@ -4,7 +4,7 @@
 - 목표일: 11/29 ("1주 1유닛" 계산값, 친구와 확정 전) — 실제 시작 2026-12-03
 - 이 유닛의 결과물: Alfred가 **갈라(gala, 성대한 파티) 진행자**가 되도록, 손님 정보 RAG 도구 + 웹 검색·날씨·Hub 통계 도구를 **한 에이전트에 모아** 질문에 답하게 만들기
 - 특징: 새 개념보다 **지금까지 배운 것(도구·RAG·프레임워크)을 한 프로젝트로 조립**하는 유닛. 코드는 프레임워크 3개(smolagents · LlamaIndex · LangGraph) 탭으로 다 제공 → 하나만 골라 따라가면 됨
-- 실습 여부: 미정 (시작할 때 결정). 원문은 HF Space 프로젝트 구조(`tools.py` · `retriever.py` · `app.py`)로 만듦
+- 실습: **smolagents로 한다** (2026-12-03 사용자 결정). 원문은 HF Space 프로젝트 구조(`tools.py` · `retriever.py` · `app.py`)로 만들고 HF 서버 모델을 씀 → 데스크탑 Ollama로 바꿔서
 
 ## 진도
 
@@ -12,7 +12,7 @@
 
 | # | 섹션 | 끝나면 설명할 수 있어야 하는 것 | 완료 |
 |---|---|---|---|
-| 1 | [Introduction to Use Case for Agentic RAG](https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction) | 갈라 요구사항(르네상스 교양 · 정치·종교 피하기 · 손님 배경 알기 · 불꽃놀이용 날씨)과 그게 어떤 도구로 이어지나 | [ ] |
+| 1 | [Introduction to Use Case for Agentic RAG](https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction) | 갈라 요구사항(르네상스 교양 · 정치·종교 피하기 · 손님 배경 알기 · 불꽃놀이용 날씨)과 그게 어떤 도구로 이어지나 | [x] (2026-12-03 읽음) |
 | 2 | [Agentic Retrieval Augmented Generation (RAG)](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agentic-rag) | RAG vs Agentic RAG (원문: 이미 배웠으면 건너뛰어도 됨) | [ ] |
 | 3 | [Creating a RAG Tool for Guest Stories](https://huggingface.co/learn/agents-course/unit3/agentic-rag/invitees) | 손님 데이터셋 → `Document` → `BM25Retriever` → 도구로 감싸기 | [ ] |
 | 4 | [Building and Integrating Tools for Your Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/tools) | 웹 검색 · 날씨(가짜 데이터) · Hub 통계 도구 | [ ] |
@@ -35,8 +35,22 @@
 
 <!-- 각 섹션: "내 말로 정리" 3~5줄 + 예시. 모르는 건 ../../questions.md, 용어는 ../../glossary.md -->
 
-### 1. Introduction to Use Case for Agentic RAG
+### 1. Introduction to Use Case for Agentic RAG — 2026-12-03 읽음
 
+- 이번 유닛 목표: 갈라(gala, 격식 있는 큰 파티)를 여는 Alfred가 **손님에 대한 질문에 답하는 도구**를 Agentic RAG로 만들기. 원문은 "실제(real-world) 활용 사례"라며 **내 일에도 적용해 보라**고 권함
+- 프레임워크는 아무거나 골라도 됨(코드가 3탭) → 나는 **smolagents**
+- 상황: 세기의 호화 파티(음식·댄서·DJ·음료·불꽃놀이). Alfred가 **혼자 전부 관리**하고, **파티 도중** 어떤 질문에도 답하고 돌발 상황도 처리해야 함 → 메뉴·손님·일정·날씨 등 정보 + 도구가 필요
+- 갈라 필수 요구사항(hard requirements) → 뒤 섹션에서 만들 도구
+
+| 요구사항 | 뜻 | 이어지는 도구 (섹션) |
+|---|---|---|
+| 르네상스 교양인: 스포츠·문화·과학 | 손님을 감탄시킬 만큼 아는 게 많아야 함 | 웹 검색 (4번) |
+| 정치·종교는 피하기 | 믿음·이념 갈등 없는 즐거운 파티 | 도구가 아니라 **지켜야 할 규칙** |
+| 손님 배경 알기 + 손님 얘기 나누기 | 좋은 주인은 손님의 관심사·하는 일을 알고 서로 소개함 | 손님 정보 RAG 도구 (3번) |
+| 날씨 알기 | 실시간으로 확인해 불꽃놀이 타이밍 맞추기 | 날씨 도구 (4번) |
+
+- 원문의 "**RAG training**"은 모델을 다시 학습(가중치 변경)시킨다는 뜻이 **아님** → 검색 도구를 쥐여 줘서 필요할 때 찾아보게 한다는 비유적 표현
+- 원문 밖·관찰 (2026-12-03, 원문 3~5번 코드를 미리 확인): ① "정치·종교 피하기"를 지키게 하는 system prompt·코드는 원문에 **없음** ② 메뉴·일정 도구도 안 만듦 (만드는 건 손님 · 웹 검색 · 날씨 · Hub 통계 4개). Hub 통계 도구는 요구사항 표에 없지만 "AI 업계 손님과 대화하기"용으로 4번에서 추가됨
 - 내 말로:
 
 ### 2. Agentic RAG
