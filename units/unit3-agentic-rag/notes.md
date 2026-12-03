@@ -13,7 +13,7 @@
 | # | 섹션 | 끝나면 설명할 수 있어야 하는 것 | 완료 |
 |---|---|---|---|
 | 1 | [Introduction to Use Case for Agentic RAG](https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction) | 갈라 요구사항(르네상스 교양 · 정치·종교 피하기 · 손님 배경 알기 · 불꽃놀이용 날씨)과 그게 어떤 도구로 이어지나 | [x] (2026-12-03 읽음) |
-| 2 | [Agentic Retrieval Augmented Generation (RAG)](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agentic-rag) | RAG vs Agentic RAG (원문: 이미 배웠으면 건너뛰어도 됨) | [ ] |
+| 2 | [Agentic Retrieval Augmented Generation (RAG)](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agentic-rag) | RAG vs Agentic RAG (원문: 이미 배웠으면 건너뛰어도 됨) | [x] (2026-12-03 읽음) |
 | 3 | [Creating a RAG Tool for Guest Stories](https://huggingface.co/learn/agents-course/unit3/agentic-rag/invitees) | 손님 데이터셋 → `Document` → `BM25Retriever` → 도구로 감싸기 | [ ] |
 | 4 | [Building and Integrating Tools for Your Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/tools) | 웹 검색 · 날씨(가짜 데이터) · Hub 통계 도구 | [ ] |
 | 5 | [Creating Your Gala Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agent) | 도구 4개를 한 에이전트로 조립, 여러 도구를 섞어 쓰는 질문, 대화 기억 | [ ] |
@@ -53,8 +53,23 @@
 - 원문 밖·관찰 (2026-12-03, 원문 3~5번 코드를 미리 확인): ① "정치·종교 피하기"를 지키게 하는 system prompt·코드는 원문에 **없음** ② 메뉴·일정 도구도 안 만듦 (만드는 건 손님 · 웹 검색 · 날씨 · Hub 통계 4개). Hub 통계 도구는 요구사항 표에 없지만 "AI 업계 손님과 대화하기"용으로 4번에서 추가됨
 - 내 말로:
 
-### 2. Agentic RAG
+### 2. Agentic RAG — 2026-12-03 읽음 (복습 섹션)
 
+- LLM의 지식 한계 두 가지: ① **관련 없음**(내 파티 손님처럼 학습 데이터에 없는 것) ② **최신 아님**(학습 시점에 멈춤)
+- **RAG** = 내 데이터에서 관련 정보를 **찾아서(retrieve) LLM에게 넘겨 주는** 것 → 두 한계를 해결
+- Alfred가 할 일 3개: ① 갈라 계획 돕기 ② 최신 뉴스·날씨 찾기 ③ 손님 정보를 **정리(structure)하고 검색** (정리 = 3번에서 데이터셋을 `Document`로 바꾸는 것)
+- **Agentic RAG** = 검색을 에이전트의 **도구 중 하나**로 둠. 문서 위에서 **자동으로** 답하는 대신, Alfred가 **다른 도구나 흐름을 골라** 답할 수 있음
+
+| | 그냥 RAG | Agentic RAG |
+|---|---|---|
+| 검색 | 질문이 오면 **항상 한 번** (정해진 순서) | 필요할 때만, 몇 번이든, 검색어도 에이전트가 정함 |
+| 찾을 곳 | 내 문서 하나 | 손님 DB · 웹 · 날씨 · Hub 중 **골라서** |
+| 못 찾으면 | 그 결과로 그냥 답함 | 검색어를 바꾸거나 다른 도구로 |
+| 갈라 예시 "Tesla 박사와 무선 에너지 얘기하려면?" | 손님 DB만 찾고 끝 | 손님 DB(박사 정보) → 웹 검색(최신 연구) → 합쳐서 답 |
+
+- 앞으로의 순서: 3번 손님 RAG 도구 → 4번 웹 검색·날씨·Hub 통계 도구 → 5번 전부 합쳐서 Agentic RAG 에이전트
+- 원문 그림 2장은 2.2 LlamaIndex에서 쓴 것과 같음. 2.1 Retrieval Agents에서 이미 해 본 개념(검색을 도구로, BM25 · 웹 검색)
+- 주의: 원문 끝 "agentic RAG **workflow**"는 그냥 "작업 흐름"이라는 일반적인 말. 2.2·2.3에서 배운 "workflow(사람이 순서를 정함) vs agent(LLM이 정함)"의 workflow가 **아님** → 오히려 순서는 에이전트가 정함
 - 내 말로:
 
 ### 3. Creating a RAG Tool for Guest Stories
