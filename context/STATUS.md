@@ -3,7 +3,7 @@
 > 세션 간 인계 문서. **매 세션 자동으로 로드된다.** AI는 의미 있는 진행이 있을 때마다 이 파일을 덮어써서 최신으로 유지한다.
 > 사용자가 "이어서" / "계속"이라고만 하면 아래 "다음 할 일"의 첫 항목부터 진행한다.
 
-- 마지막 업데이트: 2026-12-03 (**Unit 3 시작** — 폴더·복습표·개요 → **실습은 smolagents로 결정** → 1·2번 노트 → 3번 손님 RAG 도구 입문자 설명 + 노트 3번 + 실습 노트북 `guest_rag_tool_ollama.ipynb`·`retriever.py`(새 venv). 다음: 노트북 main 반영(승인 대기) → 데스크탑 실행, 4번 도구 섹션)
+- 마지막 업데이트: 2026-12-03 (**Unit 3 시작** — 폴더·복습표·개요 → **실습은 smolagents로 결정** → 1·2번 노트 → 3번 손님 RAG 도구 입문자 설명 + 노트 3번 + 실습 노트북 `guest_rag_tool_ollama.ipynb`·`retriever.py`(새 venv). main 반영 완료. 다음: 데스크탑 실행, 4번 도구 섹션)
 - 작업 브랜치: 세션마다 작업 브랜치에서 하고 마무리 때 `main`에 반영. **데스크탑에서 실행할 파일은 만들자마자 main에 반영**(사용자 승인 하에)해야 `git pull`로 받아짐
 
 ## 지금 초점
@@ -17,7 +17,7 @@
 
 ## 다음 할 일
 
-- [ ] **Unit 3 3번 실습 노트북 main 반영** (사용자 승인 대기) → 데스크탑에서 **새 venv** 만들고 `units/unit3-agentic-rag/code/guest_rag_tool_ollama.ipynb` 실행(코스만: 0→5단계). 결과 붙여 주면 분석(4단계 검색어·답에 이메일 있나, 6단계 신사분 질문에 단정했나)
+- [ ] **Unit 3 3번 실습** (노트북 main 반영 완료 2026-12-03): 데스크탑에서 **새 venv** 만들고 `units/unit3-agentic-rag/code/guest_rag_tool_ollama.ipynb` 실행(코스만: 0→5단계). 결과 붙여 주면 분석(4단계 검색어·답에 이메일 있나, 6단계 신사분 질문에 단정했나)
 - [ ] **Unit 3 4번 Building and Integrating Tools** (사용자가 원문 붙여 주면) → 도구는 `code/tools.py`에 (원문 구조). `requirements.txt`에 ddgs·huggingface_hub 이미 넣어 둠
 - [ ] (선택) 문서 분석 Alfred 실습 — 원할 때만(VLM 필요: `qwen3.5:9b`가 vision인지 먼저 확인). 노트 9~16번 "내 말로:" 비어 있음(17·18번은 정리함)
 - [ ] **2.3 실습**: `units/unit2-frameworks/code/first_langgraph_ollama.ipynb` 데스크탑 실행: `git pull` → venv 켜고 `pip install -r requirements.txt`(**새 패키지 `langgraph`·`langchain-ollama`**) → Jupyter. **코스만 따라가려면 0→1→2→3→4→5**, 6·7은 원문 밖·선택, 8(Langfuse)은 계정·키 필요해 선택. 결과 붙여 주면 분석(5-C 판정 LLM 답 원문, 진짜 메일이 스팸으로 잘못 갔는지 → 7단계)
