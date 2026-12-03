@@ -159,3 +159,7 @@
 | HF Dataset / `datasets` 라이브러리 | HF Hub에 올라온 표 모양 데이터(행 = 항목, 열 = 칸). `datasets.load_dataset("이름", split="train")`으로 받아 옴. 예: Unit 3 손님 명단 `agents-course/unit3-invitees`(3명 × 이름·관계·소개·이메일) | Unit 3 |
 | `k` (검색 개수, top-k) | 검색기가 점수 높은 순으로 돌려주는 문서 수. LangChain `BM25Retriever` 기본 4. 문서 수보다 크면 검색이 아니라 "전부 보여 주기"가 됨 (BM25는 점수 0이어도 k개를 채움) | Unit 3 |
 | 모듈식 프로젝트 구조 | 기능별로 파일을 나누는 것. Unit 3: `retriever.py`(검색 도구) · `tools.py`(다른 도구) · `app.py`(조립). 다른 파일에서 `from retriever import ...`로 가져다 씀 → 고치기·재사용·배포가 쉬움 | Unit 3 |
+| API (외부 API) | 다른 프로그램·서버에 "이거 해 줘"라고 요청하는 정해진 창구. 예: 날씨 API(OpenWeatherMap)에 도시를 보내면 날씨를 돌려줌. 보통 키(key)가 필요 | Unit 3 |
+| Dummy (가짜) 도구·데이터 | 진짜 API 대신 정해진 값이나 무작위 값을 돌려주는 연습용 도구. Unit 3 날씨 도구 = 3가지 날씨 중 `random.choice`. 구조를 배우기엔 충분하지만 답은 믿으면 안 됨 | Unit 3 |
+| `try` / `except` | "해 보고, 에러가 나면 이렇게 처리해"라는 파이썬 구조. 도구 안에서 쓰면 프로그램이 멈추지 않고 에러를 **글로 바꿔** 돌려줌 → 에이전트에게는 관찰(Observation)이 됨 | Unit 3 |
+| `list_models` (huggingface_hub) | HF Hub의 모델 목록을 조건으로 가져오는 함수. `author="facebook"`(대소문자 구분), `sort="downloads"`(많은 순), `limit=1`(1개만). 최신 버전엔 원문의 `direction` 인자가 없음 | Unit 3 |

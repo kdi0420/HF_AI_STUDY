@@ -15,7 +15,7 @@
 | 1 | [Introduction to Use Case for Agentic RAG](https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction) | 갈라 요구사항(르네상스 교양 · 정치·종교 피하기 · 손님 배경 알기 · 불꽃놀이용 날씨)과 그게 어떤 도구로 이어지나 | [x] (2026-12-03 읽음) |
 | 2 | [Agentic Retrieval Augmented Generation (RAG)](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agentic-rag) | RAG vs Agentic RAG (원문: 이미 배웠으면 건너뛰어도 됨) | [x] (2026-12-03 읽음) |
 | 3 | [Creating a RAG Tool for Guest Stories](https://huggingface.co/learn/agents-course/unit3/agentic-rag/invitees) | 손님 데이터셋 → `Document` → `BM25Retriever` → 도구로 감싸기 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
-| 4 | [Building and Integrating Tools for Your Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/tools) | 웹 검색 · 날씨(가짜 데이터) · Hub 통계 도구 | [ ] |
+| 4 | [Building and Integrating Tools for Your Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/tools) | 웹 검색 · 날씨(가짜 데이터) · Hub 통계 도구 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
 | 5 | [Creating Your Gala Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agent) | 도구 4개를 한 에이전트로 조립, 여러 도구를 섞어 쓰는 질문, 대화 기억 | [ ] |
 | 6 | [Conclusion](https://huggingface.co/learn/agents-course/unit3/agentic-rag/conclusion) | 유닛 3 한 페이지 요약 | [ ] |
 
@@ -92,8 +92,24 @@
 - 실습 노트북: `code/guest_rag_tool_ollama.ipynb` + `code/retriever.py` + `code/requirements.txt` (2026-12-03 만듦, **새 venv**, 클라우드에서 가짜 모델·가짜 데이터로 모든 칸 실행 확인. 진짜 데이터셋 다운로드는 클라우드 네트워크가 막혀 데스크탑에서 확인). **코스만 따라가려면 0 → 5단계**, 6(Example Interaction 실제로 묻기)·7(BM25 함정)은 선택
 - 내 말로:
 
-### 4. Building and Integrating Tools
+### 4. Building and Integrating Tools — 2026-12-03 읽음
 
+- 이번 섹션: Alfred에게 **웹**(최신 뉴스·세상 소식) + **날씨** + **HF Hub 모델 다운로드 통계** → 요즘 화제로 대화할 수 있게. 1번 요구사항과 연결: ① 르네상스 교양 → 웹 검색, ④ 불꽃놀이 → 날씨, (새로) AI 업계 손님 → Hub 통계
+
+| 도구 | smolagents 코드 | 하는 일 | 주의 |
+|---|---|---|---|
+| 웹 검색 | `DuckDuckGoSearchTool()` (smolagents에 **이미 있는** 도구, 코드 속 이름 `web_search`) | DuckDuckGo 검색 결과 목록 | 원문 Expected output "The current President of France in Emmanuel Macron." 한 줄은 줄여 쓴 것 → 실제 도구는 **결과 목록**을 주고, 한 문장 답은 모델이 씀 |
+| 날씨 | `class WeatherInfoTool(Tool)` | 3가지(비 15°C · 맑음 25°C · 바람 20°C) 중 **무작위** | **가짜(dummy)** API. 도시와 상관없고 부를 때마다 바뀜 → 5번 예시 답이 "will vary due to randomness". 진짜는 Unit 1처럼 OpenWeatherMap(키 필요) |
+| Hub 통계 | `class HubStatsTool(Tool)` + `list_models(author=..., sort="downloads", limit=1)` | 그 author의 다운로드 1등 모델 | `try/except`로 에러를 **글로** 돌려줌 → 에이전트에게 관찰 |
+
+- 조립: `CodeAgent(tools=[search_tool, weather_info_tool, hub_stats_tool], model=model)` → "What is Facebook and what's their most popular model?" → 원문 예상: Facebook 설명 + `facebook/esmfold_v1`. 질문 두 부분을 서로 다른 도구(웹 검색/모델 지식 + Hub 통계)로 풀고, 날씨는 안 씀 = **설명을 보고 골라 씀**
+- 3탭 차이 (3번과 같음): smolagents `Tool` 클래스 / LlamaIndex 함수 + `FunctionTool` (웹 검색은 `DuckDuckGoSearchToolSpec`) / LangGraph LangChain `Tool` + 같은 `assistant` ↔ `tools` 그래프
+- TIP: 특정 주제의 **최신 뉴스 도구**를 만들어 보기, 끝나면 도구들을 `tools.py`에 넣기
+- 원문 밖·확인 (2026-12-03 클라우드에서 원문 코드 실행)
+  - ⚠️ **원문 Hub 도구가 최신 `huggingface_hub`(2.5.0)에서 안 됨**: `list_models()`에 `direction` 인자가 없어짐 → `Error fetching models for facebook: ... unexpected keyword argument 'direction'`. `try/except` 때문에 빨간 오류 없이 **에러 글이 관찰로** 들어감 (모델은 고칠 수 없음). 고침: `direction=-1`만 빼기 (`sort="downloads"`가 이미 많은 순)
+  - Hub 이름은 **대소문자 구분**: `facebook` ✅ / `Facebook` → "No models found", `Qwen` ✅ / `qwen` ✗ → 모델이 질문의 "Facebook"을 그대로 넣으면 못 찾음
+  - facebook 1등 모델은 지금 `facebook/contriever` (원문 `esmfold_v1`과 다름, 다운로드 수는 계속 바뀜)
+- 실습: `code/gala_tools_ollama.ipynb` + `code/tools.py`(4-B 고친 Hub 도구 + 선택 `LatestNewsTool`) (2026-12-03 만듦, 3번과 같은 venv·새 패키지 없음, 클라우드에서 가짜 모델로 모든 칸 실행 확인. 웹·뉴스 검색은 클라우드 네트워크가 막혀 가짜로 대신함). **코스만 따라가려면 0 → 6단계**, 7(뉴스 도구)은 선택
 - 내 말로:
 
 ### 5. Creating Your Gala Agent
