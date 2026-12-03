@@ -14,7 +14,7 @@
 |---|---|---|---|
 | 1 | [Introduction to Use Case for Agentic RAG](https://huggingface.co/learn/agents-course/unit3/agentic-rag/introduction) | 갈라 요구사항(르네상스 교양 · 정치·종교 피하기 · 손님 배경 알기 · 불꽃놀이용 날씨)과 그게 어떤 도구로 이어지나 | [x] (2026-12-03 읽음) |
 | 2 | [Agentic Retrieval Augmented Generation (RAG)](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agentic-rag) | RAG vs Agentic RAG (원문: 이미 배웠으면 건너뛰어도 됨) | [x] (2026-12-03 읽음) |
-| 3 | [Creating a RAG Tool for Guest Stories](https://huggingface.co/learn/agents-course/unit3/agentic-rag/invitees) | 손님 데이터셋 → `Document` → `BM25Retriever` → 도구로 감싸기 | [ ] |
+| 3 | [Creating a RAG Tool for Guest Stories](https://huggingface.co/learn/agents-course/unit3/agentic-rag/invitees) | 손님 데이터셋 → `Document` → `BM25Retriever` → 도구로 감싸기 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
 | 4 | [Building and Integrating Tools for Your Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/tools) | 웹 검색 · 날씨(가짜 데이터) · Hub 통계 도구 | [ ] |
 | 5 | [Creating Your Gala Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agent) | 도구 4개를 한 에이전트로 조립, 여러 도구를 섞어 쓰는 질문, 대화 기억 | [ ] |
 | 6 | [Conclusion](https://huggingface.co/learn/agents-course/unit3/agentic-rag/conclusion) | 유닛 3 한 페이지 요약 | [ ] |
@@ -72,8 +72,24 @@
 - 주의: 원문 끝 "agentic RAG **workflow**"는 그냥 "작업 흐름"이라는 일반적인 말. 2.2·2.3에서 배운 "workflow(사람이 순서를 정함) vs agent(LLM이 정함)"의 workflow가 **아님** → 오히려 순서는 에이전트가 정함
 - 내 말로:
 
-### 3. Creating a RAG Tool for Guest Stories
+### 3. Creating a RAG Tool for Guest Stories — 2026-12-03 읽음
 
+- 왜 RAG인가 (그냥 LLM이 못 하는 이유 3개): ① 손님 명단은 **내 파티 전용** → 학습 데이터에 없음 ② 손님 정보는 **자주 바뀜** ③ 이메일 같은 **정확한 세부 정보**가 필요 (지어내면 안 됨)
+- 프로젝트 구조 (HF Space처럼 파일을 나눔 = 모듈식): `retriever.py`(검색 도구, 이번 섹션) · `tools.py`(다른 도구, 4번) · `app.py`(조립, 5번). 완성본: [코스 Space](https://huggingface.co/spaces/agents-course/Unit_3_Agentic_RAG)
+- 데이터셋 [`agents-course/unit3-invitees`](https://huggingface.co/datasets/agents-course/unit3-invitees): 칸 4개(name · relation · description · email), **손님 3명뿐** (Ada Lovelace · Dr. Nikola Tesla · Marie Curie, 2026-12-03 Hub에서 확인). 원문 TIP: 실제라면 식단·선물 취향·피할 대화 주제 등을 더 넣을 수 있음
+- 만드는 3단계 (smolagents 탭)
+
+| 단계 | 코드 | 하는 일 |
+|---|---|---|
+| ① 데이터 준비 | `datasets.load_dataset(...)` → `Document(page_content=..., metadata={"name": ...})` | 손님 한 명 = 카드 한 장 (`Name:`/`Relation:`/`Description:`/`Email:` 4줄) |
+| ② 검색 도구 | `class GuestInfoRetrieverTool(Tool)` + `BM25Retriever.from_documents(docs)` | `name`·`description` = 언제 쓸지, `inputs` = `query` 하나, `forward` = 검색해서 상위 3장을 글로 |
+| ③ Alfred에게 | `CodeAgent(tools=[guest_info_tool], model=model)` → `alfred.run("Tell me about ... 'Lady Ada Lovelace'.")` | 예상 답: 수학자, 최초의 프로그래머, `ada.lovelace@example.com` |
+
+- 프레임워크 3탭 차이 (설계는 같고 포장만 다름): smolagents = `Tool` 클래스 / LlamaIndex = 함수 + `FunctionTool.from_defaults` (docstring이 설명) / LangGraph = LangChain `Tool(name, func, description)` + 2.3에서 본 `assistant` ↔ `tools` 그래프 그대로
+- Example Interaction: "대사와 얘기하는 저 신사분 누구지?" → Alfred가 DB를 찾아 "Tesla 박사, 대학 친구, 비둘기 얘기 좋아함". **코드 없이 그림으로만** 보여 준 대화
+- Taking It Further (더 해 볼 것): ① 임베딩 검색기(sentence-transformers) ② 대화 기억 ③ 웹 검색과 합치기 ④ 여러 인덱스(검증된 출처 여러 곳) → ②③은 4·5번 섹션에서 실제로 함. TIP: 손님 관심사로 **대화 시작 문장**도 돌려주게 도구를 고쳐 보기, 끝나면 `retriever.py`에 넣기
+- 원문 밖·확인 (2026-12-03 클라우드에서 원문 코드 실행): **손님 3명 < `BM25Retriever` 기본 `k=4`** → 무슨 말로 검색해도 3명 전부 돌아옴(순서만 바뀜). "No matching guest information found."는 절대 안 나옴. 2.1 Retrieval 함정 ①②(k가 문서 수보다 큼 · 대소문자·문장부호)가 그대로 있음. 데이터가 작아서 실제로는 잘 돌아감
+- 실습 노트북: `code/guest_rag_tool_ollama.ipynb` + `code/retriever.py` + `code/requirements.txt` (2026-12-03 만듦, **새 venv**, 클라우드에서 가짜 모델·가짜 데이터로 모든 칸 실행 확인. 진짜 데이터셋 다운로드는 클라우드 네트워크가 막혀 데스크탑에서 확인). **코스만 따라가려면 0 → 5단계**, 6(Example Interaction 실제로 묻기)·7(BM25 함정)은 선택
 - 내 말로:
 
 ### 4. Building and Integrating Tools

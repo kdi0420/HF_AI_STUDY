@@ -156,3 +156,6 @@
 | `ToolNode` / `tools_condition` | LangGraph가 미리 만든 부품. `ToolNode` = 마지막 AI 메시지의 도구 호출을 실행해 `ToolMessage`로 붙이는 노드 / `tools_condition` = 도구 호출이 있으면 `"tools"`, 없으면 END로 보내는 갈림 함수 | Unit 2 |
 | `bind_tools` | LangChain 모델에 도구 설명서(함수 이름·docstring·인자)를 붙여, LLM이 도구 호출을 낼 수 있게 함 | Unit 2 |
 | base64 | 그림 같은 바이너리 파일을 글자(영문·숫자)로 바꾸는 방법. 그림을 메시지 글에 넣어 VLM에 보낼 때 씀 (`data:image/png;base64,...`) | Unit 2 |
+| HF Dataset / `datasets` 라이브러리 | HF Hub에 올라온 표 모양 데이터(행 = 항목, 열 = 칸). `datasets.load_dataset("이름", split="train")`으로 받아 옴. 예: Unit 3 손님 명단 `agents-course/unit3-invitees`(3명 × 이름·관계·소개·이메일) | Unit 3 |
+| `k` (검색 개수, top-k) | 검색기가 점수 높은 순으로 돌려주는 문서 수. LangChain `BM25Retriever` 기본 4. 문서 수보다 크면 검색이 아니라 "전부 보여 주기"가 됨 (BM25는 점수 0이어도 k개를 채움) | Unit 3 |
+| 모듈식 프로젝트 구조 | 기능별로 파일을 나누는 것. Unit 3: `retriever.py`(검색 도구) · `tools.py`(다른 도구) · `app.py`(조립). 다른 파일에서 `from retriever import ...`로 가져다 씀 → 고치기·재사용·배포가 쉬움 | Unit 3 |
