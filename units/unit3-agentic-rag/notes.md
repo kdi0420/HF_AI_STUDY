@@ -141,6 +141,7 @@ alfred = CodeAgent(
 - 이 페이지 끝 Conclusion: Alfred가 할 수 있는 것 5가지 = 손님 정보 · 날씨 · AI 빌더와 모델 · 웹 최신 정보 · 대화 기억
 - 원문 밖·확인 (2026-12-03 클라우드, smolagents 1.26)
   - `add_base_tools=True` → CodeAgent에 `web_search` · `visit_webpage`가 추가됨 (파이썬 실행 도구는 ToolCallingAgent에만). 내 `search_tool`과 이름(`web_search`)이 같아서 **기본 도구가 덮어씀** (같은 클래스라 차이 없음) → 최종 도구 6개: 손님 · 날씨 · Hub · `web_search` · `visit_webpage` · `final_answer`
+  - 계획이 먼저 나오는 이유: 원래가 아니라 `planning_interval=3` 때문 (기본은 계획 없음). Step 1·4·7 앞에 도구를 안 부르는 계획 Step → `Initial plan` / 관찰을 보고 고친 `Updated plan`. 자세한 답은 `questions.md` (2026-12-03 사용자 질문)
   - `visit_webpage`는 `markdownify` 패키지가 필요 → `requirements.txt`에 추가
   - 기억 예시의 두 번째 질문은 **함정**: 손님 카드에 "요즘 프로젝트"는 없고, 역사 속 Ada Lovelace는 1852년 사망 → 솔직히 모른다고 하나, 지어내나가 볼거리 (원문은 예상 답을 안 보여 줌)
 - 실습: `code/gala_agent_ollama.ipynb` + `code/app.py`(원문 Space `app.py`의 Ollama판, 선택: Gradio 채팅 화면) (2026-12-03 만듦, 같은 venv + **새 패키지 `markdownify`**, `num_ctx=16384`, 클라우드에서 가짜 모델로 모든 칸 + `import app` 확인). **코스만 따라가려면 0 → 7단계**, 8(기억 없이 비교)은 선택

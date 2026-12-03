@@ -11,6 +11,13 @@
 
 ## 해결됨
 
+- [Unit 3 · 5번 갈라 에이전트] 에이전트가 플랜을 먼저 세우고 나서 할 일을 쭉 하던데, 원래 스텝 전에 플랜을 세우게 돼 있나? 왜 그러나? 배운 내용인가? (2026-12-03)
+  - 답: **원래(기본값)는 안 세운다.** 코드에 `planning_interval=3`을 넣었기 때문. smolagents 기본은 `planning_interval=None` → 계획 없이 Unit 1 ReAct처럼 **한 Step씩** "생각 → 행동 → 관찰". `planning_interval=3`이면 **Step 1, 4, 7 …** 앞에 "계획 Step"을 끼워 넣음(규칙: `step_number == 1 or (step_number - 1) % 3 == 0`)
+  - 계획 Step은 도구를 **안 부르는** 별도 모델 호출. smolagents 계획 프롬프트가 시키는 것: ① 사실 정리(질문에 주어진 것 / 찾아봐야 할 것 / 추론으로 알아낼 것) ② 큰 단계 목록(도구 호출을 자세히 쓰지 말라고 함). 첫 번째가 `Initial plan`, Step 4부터는 지금까지의 **검색 결과(관찰)를 보고** 고친 `Updated plan` ("막혔으면 처음부터 새로 짜도 된다")
+  - 왜 넣나: ReAct만 쓰면 매번 "다음 한 걸음"만 봐서, 여러 부분짜리 질문(예시 4: 손님 정보 + 최신 웹 정보 + 대화 문장)에서 한 부분을 빠뜨리거나 같은 검색을 맴돌기 쉬움 → 처음에 전체 지도를 그리고, 중간에 진행 상황을 보고 고침. 대가: 계획할 때마다 모델 호출 1번 추가(Ollama에선 느려짐) → 간단한 질문엔 필요 없어서 기본은 꺼져 있음
+  - 배운 것과 연결: Unit 1 "Reasoning vs Planning"(계획 = 단계 순서 짜기, 관찰이 예상과 다르면 다시 계획) · 2.1 Multi-Agent 원문(`planning_interval=4`·`5`, `Initial plan`) · 용어집 `planning_interval`. 2.3 LangGraph는 계획(흐름)을 **사람이 그래프로** 정한 것 ↔ smolagents planning은 **모델이** 계획을 글로 씀
+  - 출처: 원문 [Creating Your Gala Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agent) 코드(`planning_interval=3  # Enable planning every 3 steps`) + smolagents 1.26 코드·계획 프롬프트(`code_agent.yaml`의 `planning`) 클라우드에서 확인
+
 - [Unit 2 · 곁가지] 전통적 RAG와 Agentic RAG는 뭐가 다른가? "검색·생성 과정에 intelligent하게 들어간다"는 게 무슨 뜻인가? (2026-11-22)
   - 내 이해: retrieve로 데이터를 가져오고, 그걸 기존 입력에 augment(추가)해서 generate. 전통 RAG는 LLM이 도구를 부르고 Observation 전에 끊겨서 결과를 다시 받는 것이라고 생각함
   - 답: R·A·G 뜻은 맞음. 다만 **전통 RAG에는 LLM의 판단·멈춤·Observation이 없다**. 프로그램이 LLM을 부르기 **전에** 사용자 질문 그대로 **딱 한 번** 자동 검색하고, 결과를 프롬프트에 붙여 LLM을 한 번 부른다(정해진 파이프라인). 내가 설명한 "LLM이 도구를 부르고 끊기고 결과를 받는" 쪽은 오히려 **Agentic RAG**에 가깝다. Agentic RAG = 검색이 TAO 루프 속 **도구 하나**가 되어, LLM이 (1) 검색할지 말지, (2) 검색어를 어떻게 쓸지, (3) 어디서 찾을지, (4) 결과가 충분한지 판단하고 부족하면 다시 검색. "intelligent" = 이 판단들을 프로그램 규칙이 아니라 LLM이 한다는 뜻
