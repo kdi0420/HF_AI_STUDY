@@ -23,7 +23,7 @@
 | Unit 0 | 온보딩: 계정·Discord·라이브 1 | 11/15 | 완료 (11/12) | [unit0-onboarding](units/unit0-onboarding/notes.md) |
 | Unit 1 | 에이전트 기초 + 첫 에이전트(Alfred) + 퀴즈 → **기초 인증서** | 11/15 | 완료 (11/16) · 기초 인증서 | [unit1-intro-agents](units/unit1-intro-agents/notes.md) |
 | Unit 2 | 에이전트 프레임워크 (smolagents · LlamaIndex · LangGraph) | 11/22 | 완료 (11/19 ~ 12/1) | [unit2-frameworks](units/unit2-frameworks/notes.md) |
-| Unit 3 | 활용 사례: Agentic RAG (갈라 진행자 Alfred) | 11/29 | 진행중 (12/3 시작) | [unit3-agentic-rag](units/unit3-agentic-rag/notes.md) |
+| Unit 3 | 활용 사례: Agentic RAG (갈라 진행자 Alfred) | 11/29 | 완료 (12/3, 실습 노트북 3개는 데스크탑 대기) | [unit3-agentic-rag](units/unit3-agentic-rag/notes.md) |
 | Unit 4 | 최종 과제: GAIA 벤치마크 문제 푸는 에이전트 → **수료 인증서** | 12/6 | 예정 | — |
 | Bonus 1 | Function-calling용 LLM 파인튜닝 | 선택 | — | — |
 | Bonus 2 | 에이전트 관측성·평가 | 선택 | — | — |

@@ -17,7 +17,7 @@
 | 3 | [Creating a RAG Tool for Guest Stories](https://huggingface.co/learn/agents-course/unit3/agentic-rag/invitees) | 손님 데이터셋 → `Document` → `BM25Retriever` → 도구로 감싸기 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
 | 4 | [Building and Integrating Tools for Your Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/tools) | 웹 검색 · 날씨(가짜 데이터) · Hub 통계 도구 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
 | 5 | [Creating Your Gala Agent](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agent) | 도구 4개를 한 에이전트로 조립, 여러 도구를 섞어 쓰는 질문, 대화 기억 | [x] (2026-12-03 읽음, 실습 노트북 데스크탑 대기) |
-| 6 | [Conclusion](https://huggingface.co/learn/agents-course/unit3/agentic-rag/conclusion) | 유닛 3 한 페이지 요약 | [ ] |
+| 6 | [Conclusion](https://huggingface.co/learn/agents-course/unit3/agentic-rag/conclusion) | 유닛 3 한 페이지 요약 | [x] (2026-12-03, 원문은 AI가 코스 GitHub에서 확인) → **Unit 3 끝** |
 
 ## 시작 전 복습 (2026-12-03, Unit 1~2에서 Unit 3에 쓰이는 것만)
 
@@ -147,10 +147,33 @@ alfred = CodeAgent(
 - 실습: `code/gala_agent_ollama.ipynb` + `code/app.py`(원문 Space `app.py`의 Ollama판, 선택: Gradio 채팅 화면) (2026-12-03 만듦, 같은 venv + **새 패키지 `markdownify`**, `num_ctx=16384`, 클라우드에서 가짜 모델로 모든 칸 + `import app` 확인). **코스만 따라가려면 0 → 7단계**, 8(기억 없이 비교)은 선택
 - 내 말로:
 
-### 6. Conclusion
+### 6. Conclusion — 2026-12-03
 
-- 내 말로:
+- 원문 핵심: RAG + 에이전트 능력을 합치면 어시스턴트가 강력해지는 조건 4가지 = ① **구조화된 지식**(손님 정보) ② **실시간 정보**(웹 검색) ③ **분야 전용 도구**(날씨, Hub 통계) ④ **지난 대화 기억** → Alfred는 손님 질문·최신 정보·불꽃놀이 타이밍까지 처리
+- 원문이 권하는 다음 단계: 내 용도에 맞는 전용 도구 / 임베딩 기반 RAG / 협업하는 멀티 에이전트 / 남이 쓸 수 있는 서비스로 배포
+- 내 말로 (2026-12-03): 결국 지금까지 배운 내용을 바탕으로 AI 에이전트를 **실제로 만들어 보는** 역할. 이미 에이전트를 직접 쓰고 있어서 크게 감흥은 없었음
 
 ## 유닛 3 한 페이지 요약
 
 <!-- 유닛 끝나고 "Agentic RAG로 뭘 만들었나"를 친구에게 3분 안에 설명한다고 생각하고 쓴다 -->
+
+> 2026-12-03 작성. 사용자 말로 정리한 것 + AI가 표로 다듬음
+
+**내 말로**: Unit 3은 새 개념보다 **지금까지 배운 것(Unit 1 루프 · Unit 2 도구·RAG·프레임워크)으로 에이전트를 실제로 하나 만들어 보는** 유닛. 이미 에이전트를 직접 쓰고 있어서 감흥은 크지 않았음
+
+**한 줄**: 에이전트의 실력은 LLM이 아니라 **무엇을 연결해 주느냐**(내 데이터 · 최신 정보 · 전용 도구 · 기억)로 정해지고, 검색(RAG)도 그중 **도구 하나**로 두면 에이전트가 상황에 맞게 골라 쓴다
+
+| 모델이 모르는 것 | 붙인 것 | 섹션 |
+|---|---|---|
+| 내 데이터 (파티 손님) | 손님 RAG 도구 (`Document` + BM25) | 3 |
+| 최신 정보 (뉴스) | 웹 검색 | 4 |
+| 바깥 시스템의 값 (날씨, Hub 통계) | 전용 도구 (API) | 4 |
+| 앞 대화 | 기억 (`reset=False`) | 5 |
+
+**핵심 생각 4개**
+1. **Agentic RAG** = 검색이 TAO 루프 속 도구 하나. 예시 4(Tesla: 손님 수첩 + 웹 검색 + 대화 문장)가 그 모습 — 한 군데서 못 찾는 걸 여러 도구를 골라 합침
+2. **데모 → 앱**: 파일을 나누고(`retriever.py` · `tools.py` · `app.py`) Space로 배포하는 구조. 그래서 기억도 붙박이가 아니라 선택 (여러 사용자가 같은 에이전트를 쓰니까)
+3. **설계는 프레임워크와 무관**: 같은 Alfred를 3탭으로 다 만듦 → Unit 2 결론("함수 이름만 다르다")과 같음
+4. **템플릿일 뿐, 실전은 그다음**: 손님 3명(검색이 사실상 "전부 보여 주기"), 가짜 날씨, 이미 깨진 Hub 코드(`direction`) → 진짜로 쓰려면 **데이터 양·검색 품질(임베딩)·도구 관리**가 본 일
+
+**내가 앞으로 쓸 때** (AI 의견): 리서치 자동화 = 손님 데이터셋 자리에 **내 논문·메모**, 날씨 자리에 **학술 검색 API** → 구조는 Alfred 그대로
